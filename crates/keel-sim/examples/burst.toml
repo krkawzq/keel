@@ -1,0 +1,53 @@
+# Deterministic synthetic workload. Costs and capacities are illustrative.
+duration_us = 30000000
+page_tokens = 64
+batch_tokens = 4096
+max_seqs = 16
+prefill_replicas = 2
+decode_tiers = ["interactive", "batch", "batch"]
+
+[prefill]
+cost_exponent = 0.5
+planning_horizon_steps = 4
+min_chunk_tokens = 256
+
+[qos]
+max_active_prefills = 8
+max_admitted_kv_pages = 512
+rebalance.enabled = true
+rebalance.pd_balance = false
+rebalance.sustain_ms = 200
+rebalance.cooldown_ms = 400
+
+[[qos.groups]]
+tier = "interactive"
+priority = 2
+prefill.share = 3
+decode.preempt_batch = 4
+
+[[qos.groups]]
+tier = "batch"
+priority = 1
+prefill.share = 1
+decode.preempt_batch = 6
+decode.queue_batch = 12
+# Stage one normal batch ahead for short generations.
+decode.handoff_backlog_per_replica = 6
+borrowing.min_replicas = 1
+
+[[streams]]
+tier = "interactive"
+count = 60
+interval_us = 4000
+prompt = 1024
+cached = 512
+output = 100
+
+[[streams]]
+tier = "batch"
+count = 24
+at_us = 3000000
+interval_us = 12000
+prompt = 2048
+cached = 64
+output = 50

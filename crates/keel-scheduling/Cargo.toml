@@ -1,0 +1,13 @@
+[package]
+license.workspace = true
+name = "keel-scheduling"
+description = "Shared Rust scheduling contracts for placement and replica admission"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-pages = { path = "../keel-pages", default-features = false, features = ["serde"] }
+twox-hash = { version = "2.1", default-features = false, features = ["xxhash3_128", "std"] }
+keel-engine-protocol.workspace = true
+serde.workspace = true
+smallvec = { version = "1", features = ["serde"] }

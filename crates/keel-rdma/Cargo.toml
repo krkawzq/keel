@@ -1,0 +1,17 @@
+[package]
+name = "keel-rdma"
+description = "Reliable connected RDMA queue pairs and registered memory for one-sided transfers"
+license.workspace = true
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["verbs"]
+verbs = []
+
+[dependencies]
+serde.workspace = true
+libc.workspace = true
+
+[build-dependencies]
+cc = "1"

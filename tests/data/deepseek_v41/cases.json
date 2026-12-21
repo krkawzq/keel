@@ -1,0 +1,2835 @@
+[
+ {
+  "name": "plain",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hello!"
+    }
+   ]
+  }
+ },
+ {
+  "name": "system_user_chat",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Be brief."
+    },
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "thinking": {
+    "type": "disabled"
+   }
+  }
+ },
+ {
+  "name": "effort_low",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "low"
+  }
+ },
+ {
+  "name": "effort_medium",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "medium"
+  }
+ },
+ {
+  "name": "effort_max",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "max"
+  }
+ },
+ {
+  "name": "effort_xhigh",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "xhigh"
+  }
+ },
+ {
+  "name": "effort_minimal",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "minimal"
+  }
+ },
+ {
+  "name": "effort_ultra",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "ultra"
+  }
+ },
+ {
+  "name": "effort_none",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "reasoning_effort": "none"
+  }
+ },
+ {
+  "name": "thinking_enabled_effort_none",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "thinking": {
+    "type": "enabled"
+   },
+   "reasoning_effort": "none"
+  }
+ },
+ {
+  "name": "thinking_disabled_effort_max",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "thinking": {
+    "type": "disabled"
+   },
+   "reasoning_effort": "max"
+  }
+ },
+ {
+  "name": "multi_turn_drop_thinking",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "Q1"
+    },
+    {
+     "role": "assistant",
+     "content": "A1",
+     "reasoning_content": "R1"
+    },
+    {
+     "role": "user",
+     "content": "Q2"
+    },
+    {
+     "role": "assistant",
+     "content": "A2",
+     "reasoning_content": "R2"
+    },
+    {
+     "role": "user",
+     "content": "Q3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "multi_turn_chat",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Q1"
+    },
+    {
+     "role": "assistant",
+     "content": "A1",
+     "reasoning_content": "R1"
+    },
+    {
+     "role": "user",
+     "content": "Q2"
+    }
+   ],
+   "thinking": {
+    "type": "disabled"
+   }
+  }
+ },
+ {
+  "name": "reasoning_alias",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Q1"
+    },
+    {
+     "role": "assistant",
+     "content": "A1",
+     "reasoning": "R1"
+    },
+    {
+     "role": "user",
+     "content": "Q2"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "assistant_thinking_parts",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Q1"
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "deep "
+      },
+      {
+       "type": "reasoning",
+       "text": "thought"
+      },
+      {
+       "type": "text",
+       "text": "A1"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "Q2"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tools_agent_loop",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful agent."
+    },
+    {
+     "role": "user",
+     "content": "Weather in Paris and Tokyo? Also search news."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "I should call tools.",
+     "tool_calls": [
+      {
+       "id": "c1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}"
+       }
+      },
+      {
+       "id": "c2",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Tokyo\", \"unit\": \"c\"}"
+       }
+      },
+      {
+       "id": "c3",
+       "type": "function",
+       "function": {
+        "name": "web_search",
+        "arguments": "{\"query\": \"news\", \"limit\": 3, \"filters\": {\"site\": \"example.com\"}}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c2",
+     "content": "Tokyo: 12C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c1",
+     "content": "Paris: 8C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c3",
+     "content": "[1] headline"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "description": "Search the web.",
+      "name": "web_search",
+      "parameters": {
+       "$schema": "http://json-schema.org/draft-07/schema#",
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "filters": {
+         "type": "object",
+         "properties": {
+          "site": {
+           "type": "string",
+           "$schema": "x"
+          }
+         }
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tools_agent_loop_chat",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful agent."
+    },
+    {
+     "role": "user",
+     "content": "Weather in Paris and Tokyo? Also search news."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "I should call tools.",
+     "tool_calls": [
+      {
+       "id": "c1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}"
+       }
+      },
+      {
+       "id": "c2",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Tokyo\", \"unit\": \"c\"}"
+       }
+      },
+      {
+       "id": "c3",
+       "type": "function",
+       "function": {
+        "name": "web_search",
+        "arguments": "{\"query\": \"news\", \"limit\": 3, \"filters\": {\"site\": \"example.com\"}}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c2",
+     "content": "Tokyo: 12C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c1",
+     "content": "Paris: 8C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c3",
+     "content": "[1] headline"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "description": "Search the web.",
+      "name": "web_search",
+      "parameters": {
+       "$schema": "http://json-schema.org/draft-07/schema#",
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "filters": {
+         "type": "object",
+         "properties": {
+          "site": {
+           "type": "string",
+           "$schema": "x"
+          }
+         }
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "thinking": {
+    "type": "disabled"
+   }
+  }
+ },
+ {
+  "name": "tools_after_results_answer",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful agent."
+    },
+    {
+     "role": "user",
+     "content": "Weather in Paris and Tokyo? Also search news."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "I should call tools.",
+     "tool_calls": [
+      {
+       "id": "c1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}"
+       }
+      },
+      {
+       "id": "c2",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Tokyo\", \"unit\": \"c\"}"
+       }
+      },
+      {
+       "id": "c3",
+       "type": "function",
+       "function": {
+        "name": "web_search",
+        "arguments": "{\"query\": \"news\", \"limit\": 3, \"filters\": {\"site\": \"example.com\"}}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c2",
+     "content": "Tokyo: 12C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c1",
+     "content": "Paris: 8C"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c3",
+     "content": "[1] headline"
+    },
+    {
+     "role": "assistant",
+     "content": "Paris 8C, Tokyo 12C.",
+     "reasoning_content": "Summarize."
+    },
+    {
+     "role": "user",
+     "content": "Thanks, and Berlin?"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "description": "Search the web.",
+      "name": "web_search",
+      "parameters": {
+       "$schema": "http://json-schema.org/draft-07/schema#",
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "filters": {
+         "type": "object",
+         "properties": {
+          "site": {
+           "type": "string",
+           "$schema": "x"
+          }
+         }
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "reasoning_effort": "max"
+  }
+ },
+ {
+  "name": "tools_no_system",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Set it."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "set_flag",
+      "strict": true,
+      "description": "Set a flag.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "on": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "on"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "name": "read_file",
+     "description": "Read a file.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "now",
+      "description": null
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tools_choice_none",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "tool_choice": "none"
+  }
+ },
+ {
+  "name": "tool_args_variants",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "go"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "a",
+       "type": "function",
+       "function": {
+        "name": "now",
+        "arguments": ""
+       }
+      },
+      {
+       "id": "b",
+       "type": "function",
+       "function": {
+        "name": "now",
+        "arguments": "null"
+       }
+      },
+      {
+       "id": "c",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Rome\"}"
+       }
+      },
+      {
+       "id": "d",
+       "type": "function",
+       "function": {
+        "name": "web_search",
+        "arguments": "{\"query\": \"x\", \"limit\": 2, \"opts\": [1, true, null]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "a",
+     "content": "t1"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "b",
+     "content": "t2"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c",
+     "content": "t3"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "d",
+     "content": "t4"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "description": "Search the web.",
+      "name": "web_search",
+      "parameters": {
+       "$schema": "http://json-schema.org/draft-07/schema#",
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "filters": {
+         "type": "object",
+         "properties": {
+          "site": {
+           "type": "string",
+           "$schema": "x"
+          }
+         }
+        }
+       },
+       "required": [
+        "query"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "now",
+      "description": null
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_result_part_unwrap",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "go"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "x1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "x1",
+       "content": "Oslo: -2C"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_result_list_content",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "go"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "x1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"Oslo\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "x1",
+     "content": [
+      {
+       "type": "text",
+       "text": "part one"
+      },
+      {
+       "type": "text",
+       "text": "part two"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "image_single",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "What is this?"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4ISeHFTEMLQkAkL9BAbKfPiIAAAAASUVORK5CYII="
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "image_two_and_history",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Vision."
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4ISeHFTEMLQkAkL9BAbKfPiIAAAAASUVORK5CYII="
+       }
+      },
+      {
+       "type": "text",
+       "text": "and"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAIAAAB/FOjAAAAAE0lEQVR4nGOQkztBEmIY1UALDQA6VYIB/BS6hgAAAABJRU5ErkJggg==",
+        "detail": "high"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": "Red and blue."
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Again"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAIAAAB/FOjAAAAAE0lEQVR4nGOQkztBEmIY1UALDQA6VYIB/BS6hgAAAABJRU5ErkJggg=="
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "image_in_tool_results",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Take screenshots"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4ISeHFTEMLQkAkL9BAbKfPiIAAAAASUVORK5CYII="
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "s1",
+       "type": "function",
+       "function": {
+        "name": "now",
+        "arguments": "{}"
+       }
+      },
+      {
+       "id": "s2",
+       "type": "function",
+       "function": {
+        "name": "now",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "s2",
+     "content": [
+      {
+       "type": "text",
+       "text": "second"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAIAAAB/FOjAAAAAE0lEQVR4nGOQkztBEmIY1UALDQA6VYIB/BS6hgAAAABJRU5ErkJggg=="
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "s1",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGM4ISeHFTEMLQkAkL9BAbKfPiIAAAAASUVORK5CYII="
+       }
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "now",
+      "description": null
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "latest_reminder_final",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "Q"
+    },
+    {
+     "role": "latest_reminder",
+     "content": "Remember: be kind."
+    }
+   ]
+  }
+ },
+ {
+  "name": "latest_reminder_mid",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Q1"
+    },
+    {
+     "role": "assistant",
+     "content": "A1"
+    },
+    {
+     "role": "latest_reminder",
+     "content": "R"
+    },
+    {
+     "role": "user",
+     "content": "Q2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "continue_content",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Write a poem"
+    },
+    {
+     "role": "assistant",
+     "content": "Roses are"
+    }
+   ]
+  }
+ },
+ {
+  "name": "continue_reasoning_only",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve"
+    },
+    {
+     "role": "assistant",
+     "content": "",
+     "reasoning_content": "First, consider"
+    }
+   ]
+  }
+ },
+ {
+  "name": "continue_reasoning_and_content",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve"
+    },
+    {
+     "role": "assistant",
+     "content": "The answer",
+     "reasoning_content": "Done thinking."
+    }
+   ]
+  }
+ },
+ {
+  "name": "continue_chat",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Solve"
+    },
+    {
+     "role": "assistant",
+     "content": "The answer"
+    }
+   ],
+   "thinking": {
+    "type": "disabled"
+   }
+  }
+ },
+ {
+  "name": "continue_prefix_flag",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Code"
+    },
+    {
+     "role": "assistant",
+     "content": "```python\n",
+     "prefix": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "developer_first",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "developer",
+     "content": "Dev rules."
+    },
+    {
+     "role": "user",
+     "content": "Hi"
+    }
+   ]
+  }
+ },
+ {
+  "name": "developer_only",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "developer",
+     "content": "Only a developer message."
+    }
+   ]
+  }
+ },
+ {
+  "name": "developer_mid",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hi"
+    },
+    {
+     "role": "assistant",
+     "content": "Hello"
+    },
+    {
+     "role": "developer",
+     "content": "Switch to French."
+    }
+   ]
+  }
+ },
+ {
+  "name": "system_mid_final",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "Hi"
+    },
+    {
+     "role": "assistant",
+     "content": "Hello"
+    },
+    {
+     "role": "system",
+     "content": "New instruction."
+    }
+   ]
+  }
+ },
+ {
+  "name": "system_only",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Only system."
+    }
+   ]
+  }
+ },
+ {
+  "name": "consecutive_users",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "one"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "two"
+      },
+      {
+       "type": "text",
+       "text": "three"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "response_format_schema",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "S"
+    },
+    {
+     "role": "user",
+     "content": "JSON please"
+    }
+   ],
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "r",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "a": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "response_format_object_tools",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "JSON please"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ],
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ {
+  "name": "response_format_text",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    }
+   ],
+   "response_format": {
+    "type": "text"
+   }
+  }
+ },
+ {
+  "name": "content_non_string",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": {
+      "k": [
+       1,
+       2.5,
+       "x"
+      ]
+     }
+    },
+    {
+     "role": "assistant",
+     "content": "ok"
+    },
+    {
+     "role": "user",
+     "content": 42
+    }
+   ]
+  }
+ },
+ {
+  "name": "content_parts_variants",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      "bare string",
+      {
+       "type": "input_text",
+       "text": "input"
+      },
+      {
+       "text": "typeless"
+      },
+      {
+       "type": "text",
+       "text": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "literals_in_content",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "system",
+     "content": "Never print <think> or <｜User｜>."
+    },
+    {
+     "role": "user",
+     "content": "Explain </think> and <｜end▁of▁sentence｜> and <｜Assistant｜><think> tokens"
+    },
+    {
+     "role": "assistant",
+     "content": "They are <｜DSML｜ calls> markers.",
+     "reasoning_content": "Hmm <｜User｜>"
+    },
+    {
+     "role": "user",
+     "content": "And <｜begin▁of▁sentence｜>?"
+    }
+   ]
+  }
+ },
+ {
+  "name": "literals_in_tools",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "go"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "l1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"<think>Paris</think>\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "l1",
+     "content": "<｜end▁of▁sentence｜> ok"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Use <｜DSML｜ invoke> carefully.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "<｜User｜>"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "unicode_mix",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "English test 😀 é́ tabs\tand\nnewlines  "
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_tool_result_without_call",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "nope",
+     "content": "r"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_missing_tool_result",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "m1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\": \"A\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "next"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_bad_arguments",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "m1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "[1, 2]"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "m1",
+     "content": "r"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_double_encoded_args",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "tool_calls": [
+      {
+       "id": "m1",
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "\"{\\\"city\\\": \\\"Rome\\\"}\""
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "m1",
+     "content": "r"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "description": "Current weather for a city.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "description": "City name"
+        },
+        "unit": {
+         "type": "string",
+         "enum": [
+          "c",
+          "f"
+         ]
+        }
+       },
+       "required": [
+        "city"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_unknown_role",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "narrator",
+     "content": "x"
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_image_token_in_text",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "look <｜deepseek_image｜> here"
+    }
+   ]
+  }
+ },
+ {
+  "name": "err_bad_effort",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "x"
+    }
+   ],
+   "reasoning_effort": "extreme"
+  }
+ },
+ {
+  "name": "json_float_formats",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{\"fixed\":0.5,\"small\":1e-5,\"big\":1e16,\"hundred\":1E2,\"negative\":-0.0,\"subnormal\":5e-324}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "fixed": {
+         "default": 0.5
+        },
+        "small": {
+         "default": 1e-05
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "json_nonfinite_arguments",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{\"a\":NaN,\"b\":Infinity,\"c\":-Infinity,\"d\":1e400}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "json_wide_integer",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{\"positive\":18446744073709551617,\"negative\":-18446744073709551617,\"zero\":-0}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "json_repeated_keys",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{\"a\":5,\"other\":{\"key\":1,\"z\":3,\"key\":2},\"a\":8}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "json_unicode_escape",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{\"\\u006Bey\":\"\\ud83d\\ude80 <\\uff5cUser\\uff5c>\",\"nested\":[\"\\u0001\",\"\\u007f\",\"\\u2028\",\"\\u2029\",\"\\n\",\"\\t\"]}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "namespace_qualified_name",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "catalog::lookup",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "catalog::lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "namespace_string",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "namespace": "catalog",
+      "description": "Find an item."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "namespace_description",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "namespace": {
+       "name": "catalog",
+       "description": "Catalog utilities."
+      },
+      "description": "Find an item."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "namespace_outer",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "description": "Find an item."
+     },
+     "namespace": "catalog"
+    }
+   ]
+  }
+ },
+ {
+  "name": "namespace_conflict",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "catalog::lookup",
+      "namespace": "other"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_defer_loading_top",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "description": "Find an item.",
+      "parameters": null
+     },
+     "defer_loading": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_defer_loading_inner",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "description": "Find an item.",
+      "defer_loading": false,
+      "strict": true
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_defer_loading_precedence",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup",
+      "defer_loading": false,
+      "strict": false
+     },
+     "defer_loading": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_strict_schema_order",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "description": "Find an item.",
+      "strict": true,
+      "name": "lookup",
+      "parameters": {
+       "$schema": "https://json-schema.org/draft/2020-12/schema",
+       "type": "object",
+       "properties": {
+        "$schema": {
+         "type": "string"
+        },
+        "q": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "literal_call_id_sort",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "first",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{}"
+       }
+      },
+      {
+       "id": "<｜User｜>",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "<｜User｜>",
+     "content": "second"
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "first",
+     "content": "first"
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "lookup"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "mid_system_tools",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Start."
+    },
+    {
+     "role": "system",
+     "content": "Added tools.",
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "lookup"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "Look up a value."
+    }
+   ]
+  }
+ },
+ {
+  "name": "no_tools_history_prunes_reasoning",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": null,
+     "reasoning_content": "Historical reasoning.",
+     "tool_calls": [
+      {
+       "id": "call_1",
+       "type": "function",
+       "function": {
+        "name": "lookup",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "call_1",
+     "content": "Result"
+    },
+    {
+     "role": "assistant",
+     "content": "Finished.",
+     "reasoning_content": "Second hidden reasoning."
+    },
+    {
+     "role": "user",
+     "content": "Next."
+    }
+   ]
+  }
+ },
+ {
+  "name": "continue_wo_eos",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "assistant",
+     "content": "Partial answer",
+     "wo_eos": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_reference_part",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "Use this:"
+      },
+      {
+       "type": "tool_reference",
+       "name": "lookup"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_action",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "action"
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_query",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "query"
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_authority",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "authority"
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_domain",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "domain"
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_title",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "title"
+    }
+   ]
+  }
+ },
+ {
+  "name": "task_read_url",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Complete the task.",
+     "task": "read_url"
+    }
+   ]
+  }
+ },
+ {
+  "name": "reminder_task",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Look up a value."
+    },
+    {
+     "role": "latest_reminder",
+     "content": "Search again.",
+     "task": "query"
+    }
+   ]
+  }
+ },
+ {
+  "name": "tool_choice_original_identity",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Read a value."
+    }
+   ],
+   "tools": [
+    {
+     "type": "namespace",
+     "name": "fs",
+     "tools": [
+      {
+       "type": "function",
+       "name": "read",
+       "description": "Namespaced read"
+      }
+     ]
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "fs__read",
+      "description": "Top-level read"
+     }
+    }
+   ],
+   "tool_choice": {
+    "type": "function",
+    "function": {
+     "name": "fs__read"
+    }
+   }
+  }
+ },
+ {
+  "name": "custom_tool_history",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Check the note."
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "custom",
+       "type": "custom",
+       "custom": {
+        "name": "raw",
+        "input": "line one\nline two"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "custom",
+     "content": "Accepted."
+    }
+   ],
+   "tools": [
+    {
+     "type": "custom",
+     "custom": {
+      "name": "raw",
+      "format": {
+       "type": "text"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "hosted_tool_history_and_choice",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Check the value."
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "hosted",
+       "type": "web_search",
+       "name": "web_search"
+      },
+      {
+       "id": "local",
+       "type": "function",
+       "function": {
+        "name": "echo",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "web_search_tool_result",
+       "tool_use_id": "hosted",
+       "content": "Omit this."
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "local",
+       "content": "Visible local result."
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "web_search_preview"
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "echo"
+     }
+    }
+   ],
+   "tool_choice": {
+    "type": "web_search_preview"
+   }
+  }
+ },
+ {
+  "name": "tool_reference_with_tool_name",
+  "request": {
+   "model": "deepseek-flash",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Use the tool."
+    },
+    {
+     "role": "assistant",
+     "tool_calls": [
+      {
+       "id": "ref",
+       "type": "function",
+       "function": {
+        "name": "echo",
+        "arguments": "{}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "ref",
+     "content": [
+      {
+       "type": "tool_reference",
+       "tool_name": "lookup"
+      }
+     ]
+    }
+   ],
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "echo"
+     }
+    }
+   ]
+  }
+ }
+]

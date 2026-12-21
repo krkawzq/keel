@@ -1,0 +1,53 @@
+# Rust and native builds
+target/
+*.rs.bk
+*.a
+*.dylib
+*.o
+*.so
+
+# Go
+**/go.sum
+
+# Python environments and packaging
+.venv/
+venv/
+.python-version.local
+.eggs/
+*.egg-info/
+build/
+dist/
+wheels/
+
+# Python caches and coverage
+__pycache__/
+*.py[cod]
+.hypothesis/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Profiling and benchmark output
+*.ncu-rep
+*.nsys-rep
+*.prof
+*.pt.trace.json
+*.pt.trace.json.gz
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store

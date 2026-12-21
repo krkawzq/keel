@@ -1,0 +1,18 @@
+[package]
+license.workspace = true
+name = "keel-stream"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { workspace = true, features = ["rc"] }
+keel-observability.workspace = true
+keel-multithread = { path = "../keel-multithread" }
+keel-render = { path = "../keel-render" }
+keel-tokenize = { path = "../keel-tokenize" }
+parking_lot.workspace = true
+
+[dev-dependencies]
+keel-protocol = { path = "../keel-protocol" }
+keel-runtime = { path = "../keel-runtime" }
+serde_json.workspace = true

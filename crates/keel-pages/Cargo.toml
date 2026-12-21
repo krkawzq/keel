@@ -1,0 +1,36 @@
+[package]
+license.workspace = true
+name = "keel-pages"
+description = "Prefix cache directory and page geometry for fixed-size page stores"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["geometry"]
+serde = ["dep:serde", "smallvec/serde", "dep:postcard", "dep:blake3", "dep:zerocopy"]
+geometry = ["dep:keel-transport"]
+
+[dependencies]
+postcard = { workspace = true, optional = true }
+blake3 = { version = "1", optional = true }
+zerocopy = { version = "0.8", features = ["alloc", "derive"], optional = true }
+keel-observability.workspace = true
+libc.workspace = true
+serde = { workspace = true, optional = true }
+hashbrown = { version = "0.17", default-features = false }
+keel-transport = { path = "../keel-transport", optional = true, default-features = false }
+smallvec = { version = "1", features = ["const_generics", "union"] }
+thiserror.workspace = true
+twox-hash = { version = "2.1", default-features = false, features = ["xxhash3_128", "std"] }
+
+[dev-dependencies]
+clap.workspace = true
+keel-bench.workspace = true
+
+[[bench]]
+name = "directory"
+harness = false
+
+[[bench]]
+name = "billing_salt"
+harness = false

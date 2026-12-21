@@ -1,0 +1,24 @@
+[package]
+license.workspace = true
+name = "keel-qos"
+description = "Service tiers, placement and capacity planning for Keel"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-observability.workspace = true
+keel-router.workspace = true
+keel-scheduling.workspace = true
+keel-engine-protocol.workspace = true
+keel-protocol = { path = "../keel-protocol" }
+serde = { workspace = true, features = ["rc"] }
+postcard.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+keel-engine-mock.workspace = true
+toml.workspace = true
+
+[[bench]]
+name = "prefill_queue"
+harness = false

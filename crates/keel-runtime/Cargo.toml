@@ -1,0 +1,20 @@
+[package]
+license.workspace = true
+name = "keel-runtime"
+description = "Event loops that drive poll/fd components and futures: timers, cross-thread wake-ups, blocking threads, CPU planning and service lifecycle"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-observability.workspace = true
+libc.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+clap.workspace = true
+keel-bench.workspace = true
+
+[[bench]]
+name = "event_loop"
+harness = false

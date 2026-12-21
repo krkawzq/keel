@@ -1,0 +1,32 @@
+[package]
+license.workspace = true
+name = "keel-sim"
+description = "Deterministic workloads, virtual-time scheduling and Router replay"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["simulation"]
+simulation = ["dep:keel-engine-protocol","dep:keel-qos", "dep:keel-router", "dep:keel-scheduling"]
+
+[dependencies]
+keel-engine-protocol = {workspace=true,optional=true}
+serde.workspace = true
+keel-qos = { workspace = true, optional = true }
+keel-router = { workspace = true, optional = true }
+keel-scheduling = { workspace = true, optional = true }
+
+[dev-dependencies]
+keel-engine-mock.workspace = true
+keel-engine-protocol.workspace = true
+keel-protocol = { path = "../keel-protocol" }
+serde_json.workspace = true
+toml.workspace = true
+
+[[example]]
+name = "deepseek_v41"
+required-features = ["simulation"]
+
+[[example]]
+name = "router_replay"
+required-features = ["simulation"]

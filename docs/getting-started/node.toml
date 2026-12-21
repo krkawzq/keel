@@ -1,0 +1,5 @@
+[node]
+name = "node-a"
+master = "master@tcp:127.0.0.1:19000"
+link_listen = "tcp:127.0.0.1:0"
+role_hint = "hybrid"

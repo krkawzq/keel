@@ -1,0 +1,14 @@
+[package]
+license.workspace = true
+name = "keel-engine-protocol"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+sha2 = "0.10"
+postcard.workspace = true
+keel-transport = { workspace = true }
+libc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["raw_value"] }
+thiserror = { workspace = true }

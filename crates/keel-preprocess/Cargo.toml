@@ -1,0 +1,26 @@
+[package]
+license.workspace = true
+name = "keel-preprocess"
+description = "Reusable prompt encoding, image staging and Router job preparation"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-constraints = { workspace = true, features = ["schema", "pool"] }
+keel-observability.workspace = true
+bytes = "1"
+keel-scheduling.workspace = true
+keel-engine-protocol.workspace = true
+keel-gateway.workspace = true
+keel-link.workspace = true
+keel-media = { path = "../keel-media" }
+keel-multithread = { path = "../keel-multithread" }
+keel-protocol = { path = "../keel-protocol" }
+keel-render = { path = "../keel-render" }
+keel-router.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+keel-transport.workspace = true
+keel-tokenize = { path = "../keel-tokenize" }
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true

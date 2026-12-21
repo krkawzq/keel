@@ -1,0 +1,26 @@
+[package]
+license.workspace = true
+name = "keel-engine"
+description = "Poll-driven inference engine controller and KV cache control"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-constraints = { workspace = true, features = ["pool"] }
+keel-observability.workspace = true
+serde_json.workspace = true
+keel-scheduling.workspace = true
+keel-cuda.workspace = true
+keel-engine-protocol.workspace = true
+keel-pages = { workspace = true, features=["serde"] }
+serde.workspace = true
+keel-render = { path = "../keel-render" }
+keel-runtime = { path = "../keel-runtime" }
+keel-stream = { path = "../keel-stream" }
+keel-transport.workspace = true
+libc.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+keel-engine-mock.workspace = true

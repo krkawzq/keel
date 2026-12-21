@@ -1,0 +1,218 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUSTFLAGS: "-C debuginfo=0"
+  KEEL_CUDA_NO_KERNELS: "1"
+
+jobs:
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Apache-2.0 license and no prebuilt binaries
+        run: |
+          set -euo pipefail
+          grep -q "Apache License" LICENSE
+          if git ls-files '*.so' '*.a' '*.o' '*.pyc' | grep -q .; then
+            echo "ERROR: tracked binary build artifacts found:" >&2
+            git ls-files '*.so' '*.a' '*.o' '*.pyc' >&2
+            exit 1
+          fi
+          if git grep -nE "BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY|GPL-3\.0|GNU General Public" -- ':!Cargo.lock' ':!.github/workflows/ci.yml'; then
+            echo "ERROR: disallowed license or secret marker found" >&2
+            exit 1
+          fi
+
+  contracts-and-patches:
+    name: Contracts, vLLM patches, Python & Go tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache-dependency-path: scripts/observability/go.mod
+
+      - name: Verify Engine IPC v1 schema parity
+        run: python3 crates/keel-engine-protocol/scripts/gen_schema.py --check
+
+      - name: Verify C11 IPC & model extension ABI headers
+        run: |
+          set -euo pipefail
+          cc -std=c11 -Wall -Wextra -Werror \
+            -Icrates/keel-engine-protocol/include \
+            crates/keel-engine-protocol/tests/c_header_layout_test.c \
+            -o /tmp/c_header_layout_test
+          /tmp/c_header_layout_test
+
+          cc -std=c11 -Wall -Wextra -Werror \
+            -Icrates/keel-models/include \
+            crates/keel-models/tests/deepseek_v41_header_layout_test.c \
+            -o /tmp/deepseek_v41_header_layout_test
+          /tmp/deepseek_v41_header_layout_test
+
+      - name: Verify engines/vllm upstream patches against vLLM baseline
+        run: |
+          set -euo pipefail
+          source engines/vllm/UPSTREAM
+          rm -rf /tmp/vllm-upstream
+          git clone --filter=blob:none --no-checkout --depth 1 \
+            --branch "${UPSTREAM_TAG}" "${UPSTREAM_REPO}" /tmp/vllm-upstream
+          git -C /tmp/vllm-upstream sparse-checkout set --no-cone \
+            vllm/__init__.py csrc/cumem_allocator.cpp
+          git -C /tmp/vllm-upstream checkout "${UPSTREAM_TAG}"
+          engines/vllm/apply.sh --vllm-dir /tmp/vllm-upstream --check
+          engines/vllm/apply.sh --vllm-dir /tmp/vllm-upstream
+          engines/vllm/apply.sh --vllm-dir /tmp/vllm-upstream
+
+      - name: Run Python Engine SDK & preflight unit tests
+        run: |
+          python3 -m pip install --upgrade pytest
+          PYTHONPATH=python pytest \
+            python/tests/test_protocol_v1.py \
+            python/tests/test_sglang_adapter.py \
+            scripts/test_preflight.py
+
+      - name: Run Go observability soak tests
+        working-directory: scripts/observability
+        run: go test ./...
+
+  rust-unit-tests:
+    name: Rust CPU unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Run core CPU workspace tests
+        run: |
+          sudo prlimit --memlock=unlimited --pid=$$
+          ulimit -l
+          cargo build --locked -p keel-engine-mock --bin keel-engine-mock
+          export KEEL_ENGINE_MOCK_BIN="$PWD/target/debug/keel-engine-mock"
+          cargo test --locked \
+            -p keel-file-lock \
+            -p keel-migrate \
+            -p keel-engine-protocol \
+            -p keel-preprocess \
+            -p keel-scheduling \
+            -p keel-qos \
+            -p keel-pages \
+            -p keel-constraints \
+            -p keel-protocol \
+            -p keel-render \
+            -p keel-response \
+            -p keel-accounting \
+            -p keel-billing \
+            -p keel-sim \
+            -p keel-router \
+            -p keel-gateway
+          cargo test --locked -p keel-multithread -- --test-threads=1
+          cargo test --locked -p keel-tokenize -- --test-threads=2
+          cargo test --locked -p keel-node -- --test-threads=1
+          cargo test --locked -p keel-engine -- --test-threads=2
+
+  rust-rdma-and-mock-e2e:
+    name: RDMA linkage & mock serving E2E
+    runs-on: ubuntu-latest
+    env:
+      KEEL_REQUIRE_VERBS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+
+      - name: Install libibverbs development headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libibverbs-dev pkg-config
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build serving binaries with native libibverbs
+        run: |
+          cargo build --locked -p keel-models \
+            --bin keel-deepseek-v41-serve \
+            --bin keel-engram-host
+          readelf -d target/debug/keel-deepseek-v41-serve | grep -q "libibverbs.so"
+
+      - name: Run all-in-one CPU mock E2E smoke test
+        run: |
+          set -euo pipefail
+          sudo prlimit --memlock=unlimited --pid=$$
+          ulimit -l
+          ./target/debug/keel-deepseek-v41-serve all-in-one --mock --bind 127.0.0.1:18000 \
+            > /tmp/keel-mock.log 2>&1 &
+          SERVER_PID=$!
+          cleanup() {
+            local rc=$?
+            kill -INT "$SERVER_PID" 2>/dev/null || true
+            wait "$SERVER_PID" 2>/dev/null || true
+            if [ "$rc" -ne 0 ]; then
+              echo "=== /tmp/keel-mock.log ===" >&2
+              cat /tmp/keel-mock.log >&2 || true
+            fi
+          }
+          trap cleanup EXIT
+
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:18000/health
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:18000/ready
+          MODELS="$(curl -fsS http://127.0.0.1:18000/v1/models)"
+          MODEL_ID="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["data"][0]["id"])' "$MODELS")"
+          test -n "$MODEL_ID"
+
+          # Non-streaming chat completion
+          curl -fsS http://127.0.0.1:18000/v1/chat/completions \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"$MODEL_ID\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":false,\"max_tokens\":8}" \
+            | grep -q '"chat.completion"'
+
+          # Streaming SSE chat completion
+          curl -fsSN http://127.0.0.1:18000/v1/chat/completions \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"$MODEL_ID\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}],\"stream\":true,\"max_tokens\":8}" \
+            | grep -q 'data: \[DONE\]'
+
+          kill -INT "$SERVER_PID"
+          wait "$SERVER_PID" || true
+          trap - EXIT

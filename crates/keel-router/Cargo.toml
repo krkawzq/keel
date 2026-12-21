@@ -1,0 +1,26 @@
+[package]
+license.workspace = true
+name = "keel-router"
+description = "Cluster-wide scheduling framework for PD disaggregation, pooled KV cache, and preprocess nodes"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+postcard.workspace = true
+keel-observability.workspace = true
+rmp-serde.workspace = true
+keel-scheduling.workspace = true
+keel-engine-protocol.workspace = true
+keel-link = { path = "../keel-link", features = ["runtime"] }
+keel-pages = { workspace = true, features = ["serde"] }
+keel-protocol = { path = "../keel-protocol" }
+keel-runtime = { path = "../keel-runtime" }
+libc.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, features = ["rc"] }
+serde_json = { workspace = true }
+thiserror.workspace = true
+
+[dev-dependencies]
+keel-engine.workspace = true
+keel-transport.workspace = true

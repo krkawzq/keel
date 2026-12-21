@@ -1,0 +1,9 @@
+[package]
+name = "keel-file-lock"
+description = "Linux open file description locks for shared files"
+license.workspace = true
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+libc.workspace = true

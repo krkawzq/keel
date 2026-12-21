@@ -1,0 +1,14 @@
+Keel
+Copyright 2026 The Keel Authors
+
+This product is licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+This product includes bundled third-party frontend libraries in the embedded
+monitoring dashboard:
+- React, React DOM, TanStack Query, and TanStack Table, distributed under
+  the MIT License.
+- Lucide React (lucide-react), distributed under the ISC License.
+
+The vLLM engine integration in engines/vllm/ targets upstream vLLM
+(https://github.com/vllm-project/vllm), licensed under the Apache License 2.0.

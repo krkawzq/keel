@@ -1,0 +1,37 @@
+# Example Prefill GPU node configuration.
+# Paired with `[roles.prefill]` in master-dedicated.toml.
+
+[node]
+name = "prefill-01"
+master = "keel-master@tcp:192.0.2.10:19000"
+router_ep = "router"
+control_ep = "node"
+link_listen = "tcp:0.0.0.0:19001"
+link_advertise = "tcp:192.0.2.11:19001"
+transport_addr = "tcp:192.0.2.11:19101"
+role_hint = "prefill"
+worker_threads = 16
+heartbeat_interval_ms = 200
+
+[node.labels]
+role = "prefill"
+gpu = "example-gpu"
+
+[hardware]
+cuda_devices = ["0", "1"]
+enable_rdma = true
+gpu_direct_rdma = true
+host_kv_budget = "64GiB"
+python_bin = "/opt/python-engine/.venv/bin/python"
+vllm_keel_dir = "/opt/python-engine"
+
+[affinity]
+mode = "auto"
+replica_cpus_per_rank = 2
+node_cpus = 4
+auxiliary_cpus = 4
+preprocess_cpus = 8
+os_reserve_cpus = 4
+pin_gpu_numa = true
+smt_pair_aware = true
+colocated_master = false

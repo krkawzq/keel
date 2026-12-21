@@ -1,0 +1,32 @@
+[package]
+license.workspace = true
+name = "keel-multithread"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-observability.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+parking_lot.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+[dev-dependencies]
+clap.workspace = true
+keel-bench.workspace = true
+blake3 = "1"
+rayon = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[bench]]
+name = "task_pool"
+harness = false
+
+[[bench]]
+name = "blocking"
+harness = false
+
+[[bench]]
+name = "fork_join"
+harness = false

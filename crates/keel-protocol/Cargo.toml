@@ -1,0 +1,13 @@
+[package]
+license.workspace = true
+name = "keel-protocol"
+version.workspace = true
+edition.workspace = true
+description = "Normalize LLM request protocols into the keel request format"
+
+[dependencies]
+memchr = "2"
+serde.workspace = true
+serde_json = { version = "1", features = ["raw_value", "float_roundtrip", "arbitrary_precision"] }
+thiserror.workspace = true
+twox-hash = { version = "2.1", default-features = false, features = ["xxhash3_128", "std"] }

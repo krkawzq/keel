@@ -1,0 +1,37 @@
+# Example Decode GPU node configuration.
+# Paired with `[roles.decode]` in master-dedicated.toml.
+
+[node]
+name = "decode-01"
+master = "keel-master@tcp:192.0.2.10:19000"
+router_ep = "router"
+control_ep = "node"
+link_listen = "tcp:0.0.0.0:19002"
+link_advertise = "tcp:192.0.2.12:19002"
+transport_addr = "tcp:192.0.2.12:19102"
+role_hint = "decode"
+worker_threads = 16
+heartbeat_interval_ms = 200
+
+[node.labels]
+role = "decode"
+gpu = "example-gpu"
+
+[hardware]
+cuda_devices = ["0", "1"]
+enable_rdma = true
+gpu_direct_rdma = true
+host_kv_budget = "64GiB"
+python_bin = "/opt/python-engine/.venv/bin/python"
+vllm_keel_dir = "/opt/python-engine"
+
+[affinity]
+mode = "auto"
+replica_cpus_per_rank = 2
+node_cpus = 4
+auxiliary_cpus = 4
+preprocess_cpus = 8
+os_reserve_cpus = 4
+pin_gpu_numa = true
+smt_pair_aware = true
+colocated_master = false

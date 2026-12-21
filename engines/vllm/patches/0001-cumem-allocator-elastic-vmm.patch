@@ -1,0 +1,305 @@
+diff --git a/csrc/cumem_allocator.cpp b/csrc/cumem_allocator.cpp
+index efb1f879d2..f8c8440925 100644
+--- a/csrc/cumem_allocator.cpp
++++ b/csrc/cumem_allocator.cpp
+@@ -1,6 +1,6 @@
+ // A CUDAPluggableAllocator based on cumem* APIs.
+-// Important: allocation size, CUdeviceptr and CUmemGenericAllocationHandle*
+-// need to be unsigned long long
++// Python transports sizes, virtual addresses and opaque pointers as uint64.
++#include <cstdlib>
+ #include <iostream>
+ 
+ #include "cumem_allocator_compat.h"
+@@ -8,7 +8,6 @@
+ #ifndef USE_ROCM
+ static const char* PYARGS_PARSE = "KKKK";
+ #else
+-  #include <cstdlib>
+   #include <cstdint>
+   #include <cerrno>
+   #include <climits>
+@@ -80,9 +79,9 @@ extern "C" {
+ 
+ #include <sys/types.h>
+ 
+-char error_msg[10240];  // 10KB buffer to store error messages
++thread_local char error_msg[10240];
+ CUresult no_error = CUresult(0);
+-CUresult error_code = no_error;  // store error code
++thread_local CUresult error_code = no_error;
+ 
+ #define CUDA_CHECK(condition)                                           \
+   do {                                                                  \
+@@ -107,23 +106,55 @@ static PyObject* g_python_free_callback = nullptr;
+ // Helper functions:
+ 
+ void ensure_context(unsigned long long device) {
+-  CUcontext pctx;
++  CUcontext pctx = nullptr;
+   CUDA_CHECK(cuCtxGetCurrent(&pctx));
++  if (error_code != no_error) return;
+   if (!pctx) {
+     // Ensure device context.
+     CUDA_CHECK(cuDevicePrimaryCtxRetain(&pctx, device));
++    if (error_code != no_error) return;
+     CUDA_CHECK(cuCtxSetCurrent(pctx));
+   }
+ }
+ 
++#ifndef USE_ROCM
++// Mapping and handle ownership can diverge when a driver call fails.
++struct CudaAllocation {
++  CUmemGenericAllocationHandle handle;
++  bool mapped;
++};
++
++static void release_cuda_allocation(CUdeviceptr ptr, size_t size,
++                                    CudaAllocation* allocation) {
++  if (allocation->mapped) {
++    CUresult status = cuMemUnmap(ptr, size);
++    if (status != CUDA_SUCCESS) {
++      CUDA_CHECK(status);
++      return;
++    }
++    allocation->mapped = false;
++  }
++  if (allocation->handle) {
++    CUresult status = cuMemRelease(allocation->handle);
++    if (status != CUDA_SUCCESS) {
++      CUDA_CHECK(status);
++      return;
++    }
++    allocation->handle = 0;
++  }
++}
++#endif
++
+ void create_and_map(unsigned long long device, ssize_t size, CUdeviceptr d_mem,
+ #ifndef USE_ROCM
+-                    CUmemGenericAllocationHandle* p_memHandle) {
++                    CudaAllocation* allocation) {
+ #else
+                     CUmemGenericAllocationHandle** p_memHandle,
+                     unsigned long long* chunk_sizes, size_t num_chunks) {
+ #endif
++  error_code = no_error;
+   ensure_context(device);
++  if (error_code != no_error) return;
+   // Define memory allocation properties
+   CUmemAllocationProp prop = {};
+   prop.type = CU_MEM_ALLOCATION_TYPE_PINNED;
+@@ -151,6 +182,11 @@ void create_and_map(unsigned long long device, ssize_t size, CUdeviceptr d_mem,
+ 
+ #ifndef USE_ROCM
+   // Allocate memory using cuMemCreate
++  if (allocation->mapped || allocation->handle) {
++    CUDA_CHECK(CUDA_ERROR_INVALID_VALUE);
++    return;
++  }
++  auto* p_memHandle = &allocation->handle;
+   CUresult ret = (CUresult)cuMemCreate(p_memHandle, size, &prop, 0);
+   if (ret) {
+     if (fab_flag &&
+@@ -164,12 +200,15 @@ void create_and_map(unsigned long long device, ssize_t size, CUdeviceptr d_mem,
+     }
+   }
+   if (error_code != 0) {
++    *p_memHandle = 0;
+     return;
+   }
+   CUDA_CHECK(cuMemMap(d_mem, size, 0, *p_memHandle, 0));
+   if (error_code != 0) {
++    release_cuda_allocation(d_mem, size, allocation);
+     return;
+   }
++  allocation->mapped = true;
+ #else
+   for (auto i = 0; i < num_chunks; ++i) {
+     CUDA_CHECK(cuMemCreate(p_memHandle[i], chunk_sizes[i], &prop, 0));
+@@ -223,6 +262,10 @@ void create_and_map(unsigned long long device, ssize_t size, CUdeviceptr d_mem,
+ 
+   CUDA_CHECK(cuMemSetAccess(d_mem, size, accessDesc, num_desc));
+   if (error_code != 0) {
++#ifndef USE_ROCM
++    // A failed wake must leave the reserved address available for retry.
++    release_cuda_allocation(d_mem, size, allocation);
++#endif
+     return;
+   }
+ 
+@@ -233,23 +276,18 @@ void create_and_map(unsigned long long device, ssize_t size, CUdeviceptr d_mem,
+ void unmap_and_release(unsigned long long device, ssize_t size,
+                        CUdeviceptr d_mem,
+ #ifndef USE_ROCM
+-                       CUmemGenericAllocationHandle* p_memHandle) {
++                       CudaAllocation* allocation) {
+ #else
+                        CUmemGenericAllocationHandle** p_memHandle,
+                        unsigned long long* chunk_sizes, size_t num_chunks) {
+ #endif
+   // std::cout << "unmap_and_release: device=" << device << ", size=" << size <<
+   // ", d_mem=" << d_mem << ", p_memHandle=" << p_memHandle << std::endl;
++  error_code = no_error;
+   ensure_context(device);
++  if (error_code != no_error) return;
+ #ifndef USE_ROCM
+-  CUDA_CHECK(cuMemUnmap(d_mem, size));
+-  if (error_code != 0) {
+-    return;
+-  }
+-  CUDA_CHECK(cuMemRelease(*p_memHandle));
+-  if (error_code != 0) {
+-    return;
+-  }
++  release_cuda_allocation(d_mem, size, allocation);
+ #else
+   unsigned long long allocated_size = 0;
+   CUresult first_error = no_error;
+@@ -335,7 +373,10 @@ PyObject* create_tuple_from_c_mixed(unsigned long long a, unsigned long long b,
+ 
+ // use CUstream instead of cudaStream_t, to avoid including cuda_runtime_api.h
+ void* my_malloc(ssize_t size, int device, CUstream stream) {
++  error_code = no_error;
++  if (!g_python_malloc_callback) return nullptr;
+   ensure_context(device);
++  if (error_code != no_error) return nullptr;
+ 
+   // first allocation, align the size, and reserve an address, and also allocate
+   // a CUmemGenericAllocationHandle
+@@ -370,10 +411,21 @@ void* my_malloc(ssize_t size, int device, CUstream stream) {
+ #endif
+ 
+ #ifndef USE_ROCM
+-  // allocate the CUmemGenericAllocationHandle
+-  CUmemGenericAllocationHandle* p_memHandle =
+-      (CUmemGenericAllocationHandle*)malloc(
+-          sizeof(CUmemGenericAllocationHandle));
++  auto* p_memHandle =
++      static_cast<CudaAllocation*>(calloc(1, sizeof(CudaAllocation)));
++  if (!p_memHandle) {
++    cuMemAddressFree(d_mem, alignedSize);
++    return nullptr;
++  }
++  // Publish only live handles. A failed allocation must never enter the
++  // Python registry traversed by sleep and wake.
++  create_and_map(device, alignedSize, d_mem, p_memHandle);
++  if (error_code != no_error) {
++    release_cuda_allocation(d_mem, alignedSize, p_memHandle);
++    cuMemAddressFree(d_mem, alignedSize);
++    free(p_memHandle);
++    return nullptr;
++  }
+ #else
+   // Make sure chunk size is aligned with hardware granularity. The base
+   // chunk size can be configured via environment variable
+@@ -407,11 +459,6 @@ void* my_malloc(ssize_t size, int device, CUstream stream) {
+   }
+ #endif
+ 
+-  if (!g_python_malloc_callback) {
+-    std::cerr << "ERROR: g_python_malloc_callback not set.\n";
+-    return nullptr;
+-  }
+-
+   // Acquire GIL (not in stable ABI officially, but often works)
+   PyGILState_STATE gstate = PyGILState_Ensure();
+ 
+@@ -433,33 +480,32 @@ void* my_malloc(ssize_t size, int device, CUstream stream) {
+   if (!py_result) {
+     PyErr_Print();
+     PyGILState_Release(gstate);
++#ifndef USE_ROCM
++    unmap_and_release(device, alignedSize, d_mem, p_memHandle);
++    cuMemAddressFree(d_mem, alignedSize);
++    free(p_memHandle);
++#endif
+     return nullptr;
+   }
+ 
++  Py_DECREF(py_result);
+   PyGILState_Release(gstate);
+ 
+-  // do the final mapping
+-#ifndef USE_ROCM
+-  create_and_map(device, alignedSize, d_mem, p_memHandle);
+-#else
++#ifdef USE_ROCM
+   create_and_map(device, alignedSize, d_mem, p_memHandle, chunk_sizes,
+                  num_chunks);
+   free(chunk_sizes);
+-#endif
+ 
+   if (error_code != 0) {
+     // free address and the handle
+     CUDA_CHECK(cuMemAddressFree(d_mem, alignedSize));
+-#ifndef USE_ROCM
+-    free(p_memHandle);
+-#else
+     for (size_t i = 0; i < num_chunks; ++i) {
+       free(p_memHandle[i]);
+     }
+     free(p_memHandle);
+-#endif
+     return nullptr;
+   }
++#endif
+ 
+   return (void*)d_mem;
+ }
+@@ -485,6 +531,8 @@ void my_free(void* ptr, ssize_t size, int device, CUstream stream) {
+     PyErr_SetString(PyExc_TypeError, "Expected a tuple of size 4");
+     Py_XDECREF(py_result);
+     Py_XDECREF(py_ptr);
++    PyErr_Print();
++    PyGILState_Release(gstate);
+     return;
+   }
+ 
+@@ -501,6 +549,8 @@ void my_free(void* ptr, ssize_t size, int device, CUstream stream) {
+     // PyArg_ParseTuple sets an error if it fails
+     Py_XDECREF(py_result);
+     Py_XDECREF(py_ptr);
++    PyErr_Print();
++    PyGILState_Release(gstate);
+     return;
+   }
+ 
+@@ -564,14 +614,13 @@ void my_free(void* ptr, ssize_t size, int device, CUstream stream) {
+   Py_DECREF(py_result);
+   PyGILState_Release(gstate);
+ 
+-  CUmemGenericAllocationHandle* p_memHandle =
+-      (CUmemGenericAllocationHandle*)recv_p_memHandle;
+-  unmap_and_release(device, size, d_mem, p_memHandle);
++  auto* p_memHandle = reinterpret_cast<CudaAllocation*>(recv_p_memHandle);
++  unmap_and_release(recv_device, recv_size, d_mem, p_memHandle);
+ #endif
+ 
+   // Free the virtual address. On ROCm this also covers an asleep allocation,
+   // whose placeholder reservation made by sleep() is still held here.
+-  CUDA_CHECK(cuMemAddressFree(d_mem, size));
++  CUDA_CHECK(cuMemAddressFree(d_mem, recv_size));
+ #ifndef USE_ROCM
+   free(p_memHandle);
+ #else
+@@ -632,8 +681,7 @@ static PyObject* python_unmap_and_release(PyObject* self, PyObject* args) {
+ 
+   CUdeviceptr d_mem_ptr = (CUdeviceptr)recv_d_mem;
+ #ifndef USE_ROCM
+-  CUmemGenericAllocationHandle* p_memHandle =
+-      (CUmemGenericAllocationHandle*)recv_p_memHandle;
++  auto* p_memHandle = reinterpret_cast<CudaAllocation*>(recv_p_memHandle);
+ 
+   unmap_and_release(recv_device, recv_size, d_mem_ptr, p_memHandle);
+ #else
+@@ -753,8 +801,7 @@ static PyObject* python_create_and_map(PyObject* self, PyObject* args) {
+ 
+   CUdeviceptr d_mem_ptr = (CUdeviceptr)recv_d_mem;
+ #ifndef USE_ROCM
+-  CUmemGenericAllocationHandle* p_memHandle =
+-      (CUmemGenericAllocationHandle*)recv_p_memHandle;
++  auto* p_memHandle = reinterpret_cast<CudaAllocation*>(recv_p_memHandle);
+ 
+   create_and_map(recv_device, recv_size, d_mem_ptr, p_memHandle);
+ #else

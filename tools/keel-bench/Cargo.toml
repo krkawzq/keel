@@ -1,0 +1,9 @@
+[package]
+license.workspace = true
+name = "keel-bench"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+clap.workspace = true

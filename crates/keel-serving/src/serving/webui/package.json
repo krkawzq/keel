@@ -1,0 +1,29 @@
+{
+  "name": "keel-webui",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "check": "tsc --noEmit && node build.mjs --check",
+    "test": "node --test test/*.test.mjs",
+    "format": "prettier --write src test build.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.80.0",
+    "@tanstack/react-table": "^8.21.3",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.27.0",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.2"
+  }
+}

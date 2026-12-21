@@ -1,0 +1,104 @@
+# Example Master configuration colocated on a GPU node.
+# Replace placeholder addresses and model paths before launching.
+
+[cluster]
+proc_name = "keel-master"
+link_listen = "tcp:0.0.0.0:19000"
+link_advertise = "tcp:192.0.2.10:19000"
+router_ep = "router"
+admin_bind = "127.0.0.1:19080"
+webui_bind = "0.0.0.0:19081"
+transport_addr = "tcp:192.0.2.10:19100"
+enable_rdma = true
+worker_threads = 16
+drain_timeout_secs = 300
+
+[gateway]
+enabled = true
+bind = "0.0.0.0:8080"
+gateway_id = 1
+http_workers = 4
+with_preprocess = false
+preprocess_ep = "preprocess"
+chunk_cache_bytes = "512MiB"
+stash_bytes = "256MiB"
+media_buffer_bytes = "64MiB"
+default_tier = "default"
+
+[model]
+model_id = "example-model"
+model_path = "/srv/models/example-model"
+page_tokens = 64
+startup_timeout_secs = 900
+idle_gpu_utilization = 0.5
+dry_run = false
+mock = false
+
+[management]
+heartbeat_timeout_secs = 30
+
+[router]
+min_gather_tokens = 512
+overlap_vision_gather = true
+handoff_select_lead_steps = 2
+handoff_transfer_lead_steps = 1
+max_pinned_queue_pages = 65536
+queue_pin_ttl_secs = 60
+reject_when_no_healthy_replicas = true
+
+[affinity]
+mode = "auto"
+os_reserve_cpus = 4
+replica_cpus_per_rank = 2
+node_cpus = 4
+master_cpus = 8
+auxiliary_cpus = 4
+preprocess_cpus = 4
+pin_gpu_numa = true
+smt_pair_aware = true
+colocated_node = true
+colocated_gpus = 2
+
+[roles.prefill]
+parallelism = { tp = 2 }
+replicas_per_node = 1
+max_seqs = 16
+max_batch_tokens = 4096
+kv_backing = "cuda"
+gpu_direct_rdma = true
+no_draft = false
+spec_width = 0
+prefill_chunk = 2048
+prefill_bf16_attn_proj = false
+enable_vision = true
+lookahead = true
+host_local_bytes = "2GiB"
+host_pool_bytes = "8GiB"
+handoff_slots = 16
+handoff_staging_slots = 16
+with_preprocess = true
+chunk_cache_bytes = "512MiB"
+stash_bytes = "256MiB"
+attach_storages = true
+
+[roles.decode]
+parallelism = { tp = 2 }
+replicas_per_node = 1
+tier = "default"
+max_seqs = 32
+max_batch_tokens = 1024
+kv_backing = "cuda"
+gpu_direct_rdma = true
+no_draft = false
+adaptive_spec_widths = [[16, 4], [32, 3]]
+enable_cuda_graph = true
+enable_vision = false
+lookahead = true
+host_local_bytes = "2GiB"
+host_pool_bytes = "8GiB"
+handoff_slots = 32
+handoff_staging_slots = 0
+with_preprocess = true
+chunk_cache_bytes = "512MiB"
+stash_bytes = "256MiB"
+attach_storages = false

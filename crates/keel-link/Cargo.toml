@@ -1,0 +1,26 @@
+[package]
+license.workspace = true
+name = "keel-link"
+version.workspace = true
+edition.workspace = true
+
+[features]
+runtime = ["dep:keel-runtime"]
+
+[dependencies]
+keel-observability.workspace = true
+keel-runtime = { path = "../keel-runtime", optional = true }
+libc.workspace = true
+parking_lot.workspace = true
+postcard.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+clap.workspace = true
+keel-bench.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+
+[[bench]]
+name = "messaging"
+harness = false

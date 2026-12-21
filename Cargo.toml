@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/keel-file-lock", "crates/keel-migrate", "crates/keel-rdma", "crates/keel-serving", "crates/keel-billing", "crates/keel-telemetry", "crates/keel-history", "crates/keel-observability", "crates/keel-qos", "crates/keel-accounting", "crates/keel-cuda", "crates/keel-transport", "crates/keel-tokenize", "crates/keel-pages", "crates/keel-protocol", "crates/keel-response", "crates/keel-media", "crates/keel-preprocess", "crates/keel-models", "crates/keel-multithread", "crates/keel-render", "crates/keel-stream", "crates/keel-constraints", "crates/keel-engine-protocol", "crates/keel-engine-mock", "crates/keel-engine", "crates/keel-runtime", "crates/keel-link", "crates/keel-sim", "crates/keel-scheduling", "crates/keel-router", "crates/keel-gateway", "crates/keel-node", "tools/keel-bench"]
+
+[workspace.package]
+license = "Apache-2.0"
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+keel-file-lock = { path = "crates/keel-file-lock" }
+keel-migrate = { path = "crates/keel-migrate" }
+keel-constraints = { path = "crates/keel-constraints", default-features = false }
+keel-rdma = { path = "crates/keel-rdma", default-features = false }
+keel-serving = { path = "crates/keel-serving" }
+keel-billing = { path = "crates/keel-billing" }
+keel-telemetry = { path = "crates/keel-telemetry" }
+keel-history = { path = "crates/keel-history" }
+keel-observability = { path = "crates/keel-observability" }
+keel-qos = { path = "crates/keel-qos" }
+keel-accounting = { path = "crates/keel-accounting" }
+clap = { version = "4.5", default-features = false, features = ["std", "derive", "env", "help", "usage", "error-context"] }
+keel-bench = { path = "tools/keel-bench" }
+keel-scheduling = { path = "crates/keel-scheduling" }
+keel-link = { path = "crates/keel-link" }
+keel-engine-protocol = { path = "crates/keel-engine-protocol" }
+keel-engine-mock = { path = "crates/keel-engine-mock" }
+keel-pages = { path = "crates/keel-pages" }
+keel-engine = { path = "crates/keel-engine" }
+keel-response = { path = "crates/keel-response" }
+keel-router = { path = "crates/keel-router" }
+keel-gateway = { path = "crates/keel-gateway" }
+keel-node = { path = "crates/keel-node" }
+keel-cuda = { path = "crates/keel-cuda" }
+keel-transport = { path = "crates/keel-transport" }
+io-uring = "0.7"
+libc = "0.2"
+parking_lot = "0.12"
+postcard = { version = "1.2", default-features = false, features = ["use-std"] }
+rmp-serde = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "0.8"

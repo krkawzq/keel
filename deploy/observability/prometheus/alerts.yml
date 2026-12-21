@@ -1,0 +1,68 @@
+groups:
+  - name: keel
+    rules:
+      - alert: KeelMasterUnavailable
+        expr: up{job="keel"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Master metrics unavailable on {{ $labels.instance }}"
+      - alert: KeelRequestFailureRate
+        expr: |
+          (sum by (instance) (rate(keel_http_failed_total[5m]))
+           / sum by (instance) (rate(keel_http_requests_total[5m])) > 0.01)
+          and sum by (instance) (increase(keel_http_requests_total[5m])) >= 100
+        for: 3m
+        labels: {severity: warning}
+        annotations:
+          summary: "Over 1% of HTTP exchanges failed on {{ $labels.instance }}"
+      - alert: KeelFirstOutputDelay
+        expr: |
+          (histogram_quantile(0.95, sum by (instance,le) (rate(keel_generation_ttft_seconds_bucket[5m]))) > 5)
+          and sum by (instance) (increase(keel_generation_ttft_seconds_count[5m])) >= 100
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "P95 time to first visible output exceeds five seconds"
+      - alert: KeelReplicaUnhealthy
+        expr: keel_node_managed_unhealthy_replicas > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Unhealthy managed replica on {{ $labels.source }}"
+      - alert: KeelObservationLoss
+        expr: |
+          increase(keel_observability_dropped_total[5m]) > 0
+          or increase(keel_observability_output_dropped_total[5m]) > 0
+          or increase(keel_observability_writer_errors_total[5m]) > 0
+          or increase(keel_history_dropped_total[5m]) > 0
+          or increase(keel_history_spool_errors_total[5m]) > 0
+          or increase(keel_telemetry_dropped_total[5m]) > 0
+          or increase(keel_telemetry_unconfirmed_total[5m]) > 0
+          or increase(keel_telemetry_rejected_total[5m]) > 0
+          or increase(keel_otlp_dropped_total[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Check recorder, forwarding and history health on {{ $labels.instance }}"
+      - alert: KeelHistoryUnavailable
+        expr: |
+          keel_history_writer_alive == 0 or keel_history_reader_alive == 0
+          or increase(keel_history_write_errors_total[5m]) > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Master history backend needs attention"
+      - alert: KeelVisibleOutputStalled
+        expr: increase(keel_generation_visible_stalls_total[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "A stream stopped delivering visible output on {{ $labels.instance }}"
+      - alert: KeelLowDeliveryCoverage
+        expr: |
+          (sum by (instance) (increase(keel_generation_measured_streams_total[10m]))
+           / sum by (instance) (increase(keel_generation_successful_streams_total[10m])) < 0.5)
+          and sum by (instance) (increase(keel_generation_successful_streams_total[10m])) >= 100
+        for: 10m
+        labels: {severity: info}
+        annotations:
+          summary: "Fewer than half of successful streams have measurable delivery TPS on {{ $labels.instance }}"

@@ -1,0 +1,18 @@
+[package]
+license.workspace = true
+name = "keel-render"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-constraints = { workspace = true, features = ["schema"] }
+aho-corasick = "1.1"
+indexmap = "2"
+jsonschema = { version = "0.33", default-features = false }
+keel-media = { path = "../keel-media" }
+keel-protocol = { path = "../keel-protocol" }
+keel-tokenize = { path = "../keel-tokenize" }
+ryu = "1"
+serde = { workspace = true, features = ["rc"] }
+serde_json = { workspace = true, features = ["raw_value", "unbounded_depth"] }
+thiserror.workspace = true

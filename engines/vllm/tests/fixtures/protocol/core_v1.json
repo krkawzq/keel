@@ -1,0 +1,1188 @@
+{
+  "schema_name": "keel.engine.core",
+  "protocol_version": 1,
+  "constants": {
+    "ENGINE_FD_ENV": "KEEL_ENGINE_FD",
+    "SHM_MAGIC": "0x314350494C45454B",
+    "MIN_RING_CAPACITY": 4096,
+    "MAX_RING_CAPACITY": 67108864,
+    "CTRL_HDR_BYTES": 24,
+    "CTRL_MAX_BODY_BYTES": 4194304,
+    "CTRL_MAX_FDS": 64,
+    "CTRL_FD_MARKER": 102,
+    "CTRL_KIND_REQUEST": 1,
+    "CTRL_KIND_REPLY": 2,
+    "CTRL_MAX_TOMBSTONES": 64,
+    "RING_REC_HDR_BYTES": 8,
+    "RING_ALIGN": 8,
+    "SHM_HDR_BYTES": 576,
+    "RING_CTL_BYTES": 256,
+    "EXT_HDR_BYTES": 8,
+    "EXT_ALIGN": 8,
+    "EXT_FLAG_REQUIRED": 1,
+    "UNKNOWN_COUNT_U32": 4294967295,
+    "UNKNOWN_COUNT_U64": "0xFFFFFFFFFFFFFFFF"
+  },
+  "ring_tags": {
+    "PADDING": 0,
+    "STEP_SUBMIT": 1,
+    "STEP_DONE": 2,
+    "REQUEST_START": 3,
+    "REQUEST_DECISION": 4,
+    "REQUEST_CANCEL": 5,
+    "REQUEST_DELTA": 6,
+    "CREDIT": 7,
+    "REQUEST_END": 8,
+    "AUX_SUBMIT": 9,
+    "AUX_DONE": 10,
+    "TRANSFER_COMMAND": 11,
+    "TRANSFER_RESULT": 12,
+    "CACHE_SYNC": 13,
+    "CACHE_EVENT": 14,
+    "AUX_CANCEL": 15,
+    "PRESSURE": 16
+  },
+  "enums": {
+    "exec_mode": {
+      "PREFILL": 1,
+      "CHUNKED_PREFILL": 2,
+      "DECODE": 3,
+      "MIXED": 4,
+      "SPEC_DRAFT": 5,
+      "SPEC_VERIFY": 6
+    },
+    "execution_role": {
+      "GENERATE": 1,
+      "PRODUCE": 2,
+      "CONSUME": 3
+    },
+    "slot_op": {
+      "ACQUIRE": 1,
+      "MAP_PAGES": 2,
+      "RESTORE": 3,
+      "SAVE": 4,
+      "RELEASE": 5
+    },
+    "storage_mode": {
+      "FIXED_PAGES": 0,
+      "BYTE_ARENA_SPANS": 1
+    },
+    "access_flags": {
+      "READ": 1,
+      "WRITE": 2
+    },
+    "step_action": {
+      "PREFILL": 0,
+      "DECODE": 1,
+      "DRAFT": 2,
+      "VERIFY": 3
+    },
+    "input_source": {
+      "TOKENS": 0,
+      "CHAINED": 1
+    },
+    "chain_result_kind": {
+      "NONE": 0,
+      "LAST_SAMPLED": 1,
+      "DRAFT_PROPOSAL": 2
+    },
+    "member_flags": {
+      "SAMPLE": 1,
+      "SCORES": 2,
+      "DEPENDENT_POS": 4
+    },
+    "restore_flags": {
+      "HAS_PENDING_TOKEN": 1,
+      "HAS_PENDING_SCORE": 2,
+      "DROP_STALE_MAPPINGS": 4,
+      "HANDOFF": 8
+    },
+    "save_flags": {
+      "HANDOFF": 1
+    },
+    "continuation_flags": {
+      "HAS_PENDING_TOKEN": 1,
+      "HAS_PENDING_SCORE": 2,
+      "LOOKBACK_INCLUDES_PENDING": 4,
+      "HISTORY_IN_SLICE": 8
+    },
+    "op_status": {
+      "OK": 0,
+      "FAILED": 1,
+      "SKIPPED": 2
+    },
+    "member_status": {
+      "OK": 0,
+      "FAULT": 1,
+      "SKIPPED": 2
+    },
+    "finish_reason": {
+      "NONE": 0,
+      "EOS": 1,
+      "STOP": 2,
+      "LENGTH": 3,
+      "ABORT": 4
+    },
+    "request_outcome": {
+      "EOS": 1,
+      "STOP": 2,
+      "LENGTH": 3,
+      "CANCELLED": 4,
+      "ERROR": 5,
+      "PRODUCED_CUT": 6
+    },
+    "cancel_reason": {
+      "CLIENT_DISCONNECTED": 1,
+      "DEADLINE_EXCEEDED": 2,
+      "PREEMPTED": 3,
+      "VALIDATION_STOP": 4,
+      "DRAIN": 5,
+      "ERROR": 6
+    },
+    "token_source": {
+      "INLINE": 0,
+      "BUFFER_SLICE": 1
+    },
+    "aux_item_status": {
+      "OK": 0,
+      "FAILED": 1,
+      "CANCELLED": 2,
+      "EVICTED": 3
+    },
+    "constraint_flags": {"HOST_CURSOR": 1, "IN_SELF_LOOP": 2},
+    "aux_done_flags": {
+      "READERS_RELEASED": 1
+    },
+    "transfer_op": {
+      "RESERVE_READ": 1,
+      "RESERVE_WRITE": 2,
+      "EXECUTE": 3,
+      "IMPORT": 4,
+      "ACTIVATE": 5,
+      "RELEASE": 6,
+      "ABORT": 7
+    },
+    "transfer_status": {
+      "OK": 0,
+      "DECLINED": 1,
+      "FAILED": 2,
+      "QUARANTINED": 3
+    },
+    "cache_sync_op": {
+      "REQUEST_SNAPSHOT": 1,
+      "ACK_SEQUENCE": 2,
+      "RESET_FEED": 3
+    },
+    "cache_event_kind": {
+      "STORE": 1,
+      "REMOVE": 2,
+      "RESET": 3
+    },
+    "cache_event_flags": {
+      "HAS_PARENT_KEY": 1,
+      "GAP_RESET": 2
+    },
+    "cache_medium": {
+      "DEVICE": 1,
+      "HOST": 2,
+      "DISK": 3
+    },
+    "throttle_state": {
+      "NORMAL": 0,
+      "SOFT": 1,
+      "HARD": 2,
+      "DRAINING": 3
+    },
+    "pressure_flags": {
+      "HAS_FREE_BLOCKS": 1,
+      "HAS_FREE_BYTES": 2
+    },
+    "fault_domain": {
+      "NONE": 0,
+      "PROTOCOL": 1,
+      "NEGOTIATION": 2,
+      "MEMORY": 3,
+      "EXECUTION": 4,
+      "TRANSFER": 5,
+      "AUX": 6,
+      "SYSTEM": 7
+    },
+    "fault_scope": {
+      "NONE": 0,
+      "OPERATION": 1,
+      "MEMBER": 2,
+      "STREAM": 3,
+      "TICKET": 4,
+      "TRANSFER": 5,
+      "REGION": 6,
+      "RANK": 7,
+      "SESSION": 8
+    },
+    "mutation_status": {
+      "NONE": 0,
+      "UNAPPLIED": 1,
+      "PARTIAL": 2,
+      "APPLIED": 3,
+      "INDETERMINATE": 4
+    },
+    "fault_code": {
+      "NONE": 0,
+      "SCHEMA_MISMATCH": 1,
+      "UNSUPPORTED_VERSION": 2,
+      "INVALID_FRAME": 3,
+      "UNEXPECTED_FD_COUNT": 4,
+      "UNSUPPORTED_COMBINATION": 5,
+      "UNSUPPORTED_FEATURE": 6,
+      "INVALID_ARGUMENT": 7,
+      "BUSY": 8,
+      "RESOURCE_EXHAUSTED": 9,
+      "INVALID_STATE": 10,
+      "SLOT_GENERATION_MISMATCH": 11,
+      "REGION_GENERATION_MISMATCH": 12,
+      "GRANT_EXPIRED": 13,
+      "EXT_MALFORMED": 40,
+      "EXT_UNKNOWN_REQUIRED": 41,
+      "EXT_WRONG_SCOPE": 42,
+      "EXT_DUPLICATE_SINGLETON": 43,
+      "EXT_CONFLICTING_FLAGS": 44,
+      "EXT_RANGE_INVALID": 45,
+      "CONSTRAINT_COMPILE_FAILED": 50,
+      "SIZE_EXCEEDED": 51,
+      "RANK_DIVERGENCE": 60,
+      "INTERNAL": 99
+    },
+    "penalty_history_scope": {
+      "OUTPUT_ONLY": 0,
+      "PROMPT_AND_OUTPUT": 1
+    },
+    "constraint_format": {
+      "JSON_OBJECT": 1,
+      "JSON_SCHEMA": 2,
+      "REGEX": 3,
+      "GRAMMAR": 4,
+      "STRUCTURAL_TAG": 5,
+      "CUSTOM": 6
+    },
+    "constraint_activation": {
+      "IMMEDIATE": 0,
+      "AFTER_REASONING": 1,
+      "TRIGGERED": 2
+    },
+    "score_semantics": {
+      "LOG_PROB": 1,
+      "RAW_LOGIT": 2
+    },
+    "score_req_flags": {
+      "INCLUDE_PROMPT_FIRST": 1
+    }
+  },
+  "structs": [
+    {
+      "name": "keel_ctrl_hdr",
+      "doc": "24-byte little-endian control frame header on the Unix domain socket.",
+      "fields": [
+        ["body_len", "u32"],
+        ["kind", "u16"],
+        ["flags", "u16"],
+        ["rpc_id", "u64"],
+        ["fd_count", "u16"],
+        ["reserved", "u8[6]"]
+      ]
+    },
+    {
+      "name": "keel_ring_ctl",
+      "doc": "One-way SPSC ring control block in shared memory (separate cache lines).",
+      "fields": [
+        ["head", "u64"],
+        ["_pad0", "u8[56]"],
+        ["tail", "u64"],
+        ["_pad1", "u8[56]"],
+        ["data_wait", "u64"],
+        ["_pad2", "u8[56]"],
+        ["space_wait", "u64"],
+        ["_pad3", "u8[56]"]
+      ]
+    },
+    {
+      "name": "keel_shm_hdr",
+      "doc": "Shared memory header at offset 0 of the ring memfd.",
+      "fields": [
+        ["magic", "u64"],
+        ["version", "u32"],
+        ["reserved", "u32"],
+        ["cmd_offset", "u64"],
+        ["cmd_capacity", "u64"],
+        ["evt_offset", "u64"],
+        ["evt_capacity", "u64"],
+        ["_pad", "u8[16]"],
+        ["cmd", "keel_ring_ctl"],
+        ["evt", "keel_ring_ctl"]
+      ]
+    },
+    {
+      "name": "keel_ring_rec_hdr",
+      "doc": "8-byte outer record header on both shared rings.",
+      "fields": [
+        ["total_bytes", "u32"],
+        ["tag", "u16"],
+        ["flags", "u16"]
+      ]
+    },
+    {
+      "name": "keel_ext_hdr",
+      "doc": "8-byte aligned unified extension envelope record header.",
+      "fields": [
+        ["schema_id", "u16"],
+        ["flags", "u16"],
+        ["payload_bytes", "u32"]
+      ]
+    },
+    {
+      "name": "keel_slot_ref",
+      "doc": "Slot index paired with acquisition generation.",
+      "fields": [
+        ["slot", "u32"],
+        ["generation", "u32"]
+      ]
+    },
+    {
+      "name": "keel_attempt_id",
+      "doc": "Cluster request attempt identity including replica incarnation and role generation.",
+      "fields": [
+        ["request_id_lo", "u64"],
+        ["request_id_hi", "u64"],
+        ["dispatch_gen", "u32"],
+        ["output_epoch", "u32"],
+        ["replica_incarnation", "u32"],
+        ["role_gen", "u32"]
+      ]
+    },
+    {
+      "name": "keel_buffer_slice",
+      "doc": "Byte range within an attached shared auxiliary buffer.",
+      "fields": [
+        ["buffer_id", "u32"],
+        ["generation", "u32"],
+        ["offset", "u64"],
+        ["byte_len", "u64"]
+      ]
+    },
+    {
+      "name": "keel_gen_spec_hdr",
+      "doc": "48-byte fixed GenerationSpec header followed by EOS IDs, stop IDs, pad8, and ext.",
+      "fields": [
+        ["prompt_len", "u64"],
+        ["seed", "u64"],
+        ["max_new_tokens", "u32"],
+        ["temperature", "f32"],
+        ["top_p", "f32"],
+        ["top_k", "i32"],
+        ["eos_count", "u32"],
+        ["stop_count", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_score_token_hdr",
+      "doc": "Per-token score entry header followed by top_count keel_token_score_pair_t items.",
+      "fields": [
+        ["chosen_logprob", "f32"],
+        ["top_count", "u16"],
+        ["reserved", "u16"]
+      ]
+    },
+    {
+      "name": "keel_token_score_pair",
+      "doc": "Candidate (token_id, logprob) pair.",
+      "fields": [
+        ["token_id", "u32"],
+        ["logprob", "f32"]
+      ]
+    },
+    {
+      "name": "keel_artifact_span",
+      "doc": "Maps a member-relative token range to an artifact row range.",
+      "fields": [
+        ["artifact_id", "u8[16]"],
+        ["token_offset", "u32"],
+        ["token_len", "u32"],
+        ["row_offset", "u32"],
+        ["row_len", "u32"]
+      ]
+    },
+    {
+      "name": "keel_span_entry",
+      "doc": "Byte-arena page span reservation (len=0 writable, len>0 immutable sealed bytes).",
+      "fields": [
+        ["offset", "u64"],
+        ["capacity", "u64"],
+        ["len", "u64"]
+      ]
+    },
+    {
+      "name": "keel_snapshot_ref",
+      "doc": "Snapshot reference for Restore or Continuation (fixed slot or byte-arena span).",
+      "fields": [
+        ["kind", "u16"],
+        ["storage_mode", "u8"],
+        ["flags", "u8"],
+        ["region_id", "u32"],
+        ["region_gen", "u32"],
+        ["reserved", "u32"],
+        ["offset", "u64"],
+        ["byte_len", "u64"]
+      ]
+    },
+    {
+      "name": "keel_save_target",
+      "doc": "Destination target for Save (fixed slot or byte-arena span with capacity).",
+      "fields": [
+        ["kind", "u16"],
+        ["storage_mode", "u8"],
+        ["flags", "u8"],
+        ["region_id", "u32"],
+        ["region_gen", "u32"],
+        ["reserved", "u32"],
+        ["offset", "u64"],
+        ["capacity", "u64"]
+      ]
+    },
+    {
+      "name": "keel_step_shape",
+      "doc": "Complete concrete step shape tuple.",
+      "fields": [
+        ["mode", "u16"],
+        ["spec_width", "u16"],
+        ["member_count", "u32"],
+        ["token_rows", "u32"],
+        ["variant", "u32"],
+        ["context_class", "u64"]
+      ]
+    },
+    {
+      "name": "keel_step_submit_hdr",
+      "doc": "Tag 1 (StepSubmit) header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["op_count", "u32"],
+        ["has_step", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_slot_op_hdr",
+      "doc": "16-byte header for each SlotOp in StepSubmit.",
+      "fields": [
+        ["op_tag", "u16"],
+        ["flags", "u16"],
+        ["payload_bytes", "u32"],
+        ["slot_ref", "keel_slot_ref"]
+      ]
+    },
+    {
+      "name": "keel_op_acquire_hdr",
+      "doc": "Acquire operation prefix before GenerationSpec.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["attempt", "keel_attempt_id"],
+        ["role", "u8"],
+        ["flags", "u8"],
+        ["reserved0", "u16"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_op_map_pages_hdr",
+      "doc": "MapPages operation header followed by fixed page u32s or keel_span_entry_t array.",
+      "fields": [
+        ["kind", "u16"],
+        ["storage_mode", "u8"],
+        ["access", "u8"],
+        ["region_id", "u32"],
+        ["region_gen", "u32"],
+        ["first_page", "u32"],
+        ["entry_count", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_op_restore_hdr",
+      "doc": "Restore operation header followed by snapshot refs, history tokens, pad8, and ext.",
+      "fields": [
+        ["prompt_len", "u64"],
+        ["cursor_c", "u64"],
+        ["protected_r", "u64"],
+        ["rng_seed", "u64"],
+        ["rng_state", "u64"],
+        ["generated_g", "u32"],
+        ["original_budget", "u32"],
+        ["pending_token", "u32"],
+        ["pending_logprob", "f32"],
+        ["flags", "u32"],
+        ["snapshot_count", "u32"],
+        ["history_count", "u32"],
+        ["ext_bytes", "u32"]
+      ]
+    },
+    {
+      "name": "keel_op_save_hdr",
+      "doc": "Save operation header followed by save targets and ext.",
+      "fields": [
+        ["position", "u64"],
+        ["flags", "u32"],
+        ["target_count", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_op_release_hdr",
+      "doc": "Release operation payload.",
+      "fields": [
+        ["flags", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_step_hdr",
+      "doc": "Step descriptor header inside StepSubmit.",
+      "fields": [
+        ["shape", "keel_step_shape"],
+        ["physical_row_budget", "u32"],
+        ["has_verify_width", "u16"],
+        ["verify_width", "u16"],
+        ["token_count", "u32"],
+        ["step_ext_bytes", "u32"],
+        ["total_ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_step_member",
+      "doc": "72-byte logical member descriptor inside StepSubmit.",
+      "fields": [
+        ["slot_ref", "keel_slot_ref"],
+        ["action", "u8"],
+        ["input_source", "u8"],
+        ["chain_result_kind", "u8"],
+        ["reserved0", "u8"],
+        ["spec_width", "u16"],
+        ["max_output", "u16"],
+        ["position", "u64"],
+        ["protected_prefix_end", "u64"],
+        ["producer_ticket", "u64"],
+        ["producer_slot_ref", "keel_slot_ref"],
+        ["flags", "u32"],
+        ["tokens_offset", "u32"],
+        ["tokens_len", "u32"],
+        ["ext_offset", "u32"],
+        ["ext_len", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_step_done_hdr",
+      "doc": "Tag 2 (StepDone) header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["op_status_count", "u32"],
+        ["result_count", "u32"],
+        ["write_count", "u32"],
+        ["ext_bytes", "u32"],
+        ["flags", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_op_status",
+      "doc": "Per-operation status record in StepDone.",
+      "fields": [
+        ["op_index", "u32"],
+        ["slot_ref", "keel_slot_ref"],
+        ["status", "u8"],
+        ["reserved0", "u8[3]"],
+        ["fault_code", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_write_receipt",
+      "doc": "Byte-arena or Save write receipt sorted uniquely by (op_index, slot, generation, target_index, kind).",
+      "fields": [
+        ["op_index", "u32"],
+        ["slot_ref", "keel_slot_ref"],
+        ["target_index", "u32"],
+        ["kind", "u16"],
+        ["reserved0", "u16"],
+        ["reserved1", "u32"],
+        ["written_bytes", "u64"]
+      ]
+    },
+    {
+      "name": "keel_step_member_result_hdr",
+      "doc": "40-byte per-member result header in StepDone.",
+      "fields": [
+        ["slot_ref", "keel_slot_ref"],
+        ["committed_pos", "u64"],
+        ["accepted_proposals", "u16"],
+        ["finish_reason", "u8"],
+        ["status", "u8"],
+        ["fault_code", "u32"],
+        ["token_count", "u32"],
+        ["score_count", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_continuation_hdr",
+      "doc": "144-byte Continuation cut header.",
+      "fields": [
+        ["attempt", "keel_attempt_id"],
+        ["prompt_len", "u64"],
+        ["cursor_c", "u64"],
+        ["protected_r", "u64"],
+        ["seed", "u64"],
+        ["rng_state", "u64"],
+        ["policy_digest", "u8[32]"],
+        ["generated_g", "u32"],
+        ["original_budget", "u32"],
+        ["pending_token", "u32"],
+        ["pending_logprob", "f32"],
+        ["flags", "u32"],
+        ["rng_algo_len", "u32"],
+        ["snapshot_count", "u32"],
+        ["history_count", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_transfer_res_hdr",
+      "doc": "Transfer reservation attached to RequestStart.",
+      "fields": [
+        ["transfer_id", "u64"],
+        ["grant_id", "u64"],
+        ["grant_gen", "u32"],
+        ["flags", "u32"],
+        ["handle_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_req_start_hdr",
+      "doc": "Tag 3 (RequestStart) 104-byte header.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["attempt", "keel_attempt_id"],
+        ["role", "u8"],
+        ["token_source", "u8"],
+        ["has_continuation", "u8"],
+        ["has_transfer_res", "u8"],
+        ["priority", "i32"],
+        ["remaining_budget_ms", "u64"],
+        ["initial_credit_tokens", "u64"],
+        ["initial_credit_bytes", "u64"],
+        ["inline_token_count", "u32"],
+        ["artifact_span_count", "u32"],
+        ["adapter_len", "u32"],
+        ["cache_scope_len", "u32"],
+        ["continuation_bytes", "u32"],
+        ["transfer_res_bytes", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_req_decision_hdr",
+      "doc": "Tag 4 (RequestDecision) 32-byte header.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["accepted", "u8"],
+        ["error_domain", "u8"],
+        ["error_scope", "u8"],
+        ["retryable", "u8"],
+        ["mutation_status", "u8"],
+        ["reserved0", "u8[3]"],
+        ["error_code", "u32"],
+        ["detail_len", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_req_cancel",
+      "doc": "Tag 5 (RequestCancel) 16-byte record.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["reason", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_req_delta_hdr",
+      "doc": "Tag 6 (RequestDelta) 48-byte header.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["sequence", "u64"],
+        ["prompt_progress", "u64"],
+        ["first_index", "u32"],
+        ["token_count", "u32"],
+        ["score_count", "u32"],
+        ["cached_tokens", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_credit",
+      "doc": "Tag 7 (Credit) 24-byte record.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["cumulative_tokens", "u64"],
+        ["cumulative_bytes", "u64"]
+      ]
+    },
+    {
+      "name": "keel_req_end_hdr",
+      "doc": "Tag 8 (RequestEnd) 80-byte header.",
+      "fields": [
+        ["stream_id", "u64"],
+        ["next_sequence", "u64"],
+        ["prompt_tokens", "u64"],
+        ["generated_tokens", "u64"],
+        ["cached_tokens", "u64"],
+        ["replayed_tokens", "u64"],
+        ["final_count", "u32"],
+        ["outcome", "u8"],
+        ["error_domain", "u8"],
+        ["error_scope", "u8"],
+        ["retryable", "u8"],
+        ["mutation_status", "u8"],
+        ["has_cut", "u8"],
+        ["reserved0", "u16"],
+        ["error_code", "u32"],
+        ["detail_len", "u32"],
+        ["cut_bytes", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_artifact_key",
+      "doc": "80-byte artifact cache key.",
+      "fields": [
+        ["artifact_id", "u8[16]"],
+        ["content_digest", "u8[32]"],
+        ["scope_digest", "u8[16]"],
+        ["encoder_digest", "u8[16]"]
+      ]
+    },
+    {
+      "name": "keel_aux_submit_hdr",
+      "doc": "Tag 9 (AuxSubmit) 40-byte header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["task_schema_id", "u16"],
+        ["flags", "u16"],
+        ["input_slice_count", "u32"],
+        ["output_grant_count", "u32"],
+        ["artifact_key_count", "u32"],
+        ["dependency_count", "u32"],
+        ["metadata_bytes", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_aux_item_result",
+      "doc": "40-byte per-item status in AuxDone.",
+      "fields": [
+        ["artifact_id", "u8[16]"],
+        ["status", "u8"],
+        ["flags", "u8"],
+        ["reserved0", "u8[2]"],
+        ["fault_code", "u32"],
+        ["valid_offset", "u64"],
+        ["valid_bytes", "u64"]
+      ]
+    },
+    {
+      "name": "keel_aux_done_hdr",
+      "doc": "Tag 10 (AuxDone) 24-byte header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["item_count", "u32"],
+        ["flags", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_transfer_range",
+      "doc": "56-byte authorized transfer range.",
+      "fields": [
+        ["kind", "u16"],
+        ["part_id", "u16"],
+        ["src_rank", "u32"],
+        ["dst_rank", "u32"],
+        ["src_region_gen", "u32"],
+        ["dst_region_gen", "u32"],
+        ["reserved", "u32"],
+        ["logical_start", "u64"],
+        ["logical_len", "u64"],
+        ["byte_offset", "u64"],
+        ["byte_len", "u64"]
+      ]
+    },
+    {
+      "name": "keel_transfer_cmd_hdr",
+      "doc": "Tag 11 (TransferCommand) 88-byte header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["transfer_id", "u64"],
+        ["op", "u8"],
+        ["has_manifest", "u8"],
+        ["reserved0", "u16"],
+        ["src_grant_gen", "u32"],
+        ["dst_grant_gen", "u32"],
+        ["flags", "u32"],
+        ["manifest_digest", "u8[32]"],
+        ["stream_id", "u64"],
+        ["range_count", "u32"],
+        ["opaque_handle_bytes", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_transfer_result_hdr",
+      "doc": "Tag 12 (TransferResult) 88-byte header.",
+      "fields": [
+        ["ticket", "u64"],
+        ["transfer_id", "u64"],
+        ["op", "u8"],
+        ["status", "u8"],
+        ["error_domain", "u8"],
+        ["error_scope", "u8"],
+        ["retryable", "u8"],
+        ["mutation_status", "u8"],
+        ["reserved0", "u16"],
+        ["error_code", "u32"],
+        ["grant_gen", "u32"],
+        ["manifest_digest", "u8[32]"],
+        ["bytes_transferred", "u64"],
+        ["opaque_handle_bytes", "u32"],
+        ["detail_len", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_cache_sync_hdr",
+      "doc": "Tag 13 (CacheSync) 32-byte header.",
+      "fields": [
+        ["feed_incarnation", "u64"],
+        ["after_sequence", "u64"],
+        ["op", "u8"],
+        ["reserved0", "u8[3]"],
+        ["scope_len", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_cache_event_hdr",
+      "doc": "Tag 14 (CacheEvent) 80-byte header.",
+      "fields": [
+        ["feed_incarnation", "u64"],
+        ["sequence", "u64"],
+        ["event_kind", "u8"],
+        ["medium", "u8"],
+        ["flags", "u16"],
+        ["group_id", "u32"],
+        ["depth", "u32"],
+        ["block_key_count", "u32"],
+        ["parent_key", "u8[32]"],
+        ["scope_len", "u32"],
+        ["key_space_len", "u32"],
+        ["ext_bytes", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_aux_cancel",
+      "doc": "Tag 15 (AuxCancel) 16-byte record.",
+      "fields": [
+        ["ticket", "u64"],
+        ["reason", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_pressure_hdr",
+      "doc": "Tag 16 (Pressure) 72-byte header.",
+      "fields": [
+        ["incarnation", "u64"],
+        ["sequence", "u64"],
+        ["interval_ms", "u32"],
+        ["active_requests", "u32"],
+        ["queued_requests", "u32"],
+        ["throttle_state", "u8"],
+        ["flags", "u8"],
+        ["reserved0", "u16"],
+        ["queued_tokens", "u64"],
+        ["active_tokens", "u64"],
+        ["free_blocks", "u64"],
+        ["free_bytes", "u64"],
+        ["ext_bytes", "u32"],
+        ["reserved1", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_penalties",
+      "doc": "std.penalties fixed 16-byte payload.",
+      "fields": [
+        ["repetition_penalty", "f32"],
+        ["presence_penalty", "f32"],
+        ["frequency_penalty", "f32"],
+        ["history_scope", "u8"],
+        ["reserved", "u8[3]"]
+      ]
+    },
+    {
+      "name": "keel_std_min_p",
+      "doc": "std.min_p fixed 8-byte payload.",
+      "fields": [
+        ["min_p", "f32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_token_filter_hdr",
+      "doc": "std.token_filter header followed by banned u32s, pad8, and (u32, f32) bias pairs.",
+      "fields": [
+        ["banned_count", "u32"],
+        ["bias_count", "u32"]
+      ]
+    },
+    {
+      "name": "keel_custom_constraint",
+      "doc": "Prefix of CUSTOM payload. Length includes prefix. max_bytes bounds trailing UTF-8 bytes.",
+      "fields": [["format_id","u32"],["max_bytes","u32"],["schema_digest","u8[32]"]]
+    },
+    {
+      "name": "keel_std_constraint_hdr",
+      "doc": "std.constraint 32-byte header followed by trigger u32[trigger_count], payload (optional custom prefix then UTF-8), and optional UTF-8 fallback payload.",
+      "fields": [
+        ["format", "u8"],
+        ["activation", "u8"],
+        ["fallback_format", "u8"],
+        ["trigger_count", "u8"],
+        ["bound_token_id", "u32"],
+        ["payload_len", "u32"],
+        ["fallback_len", "u32"],
+        ["digest", "u8[16]"]
+      ]
+    },
+    {
+      "name": "keel_std_control_gate_edge",
+      "doc": "std.control_gate 4-byte transition edge (from_state, token_idx -> to_state).",
+      "fields": [
+        ["from_state", "u8"],
+        ["token_idx", "u8"],
+        ["to_state", "u8"],
+        ["reserved", "u8"]
+      ]
+    },
+    {
+      "name": "keel_std_control_gate_hdr",
+      "doc": "std.control_gate 8-byte header followed by u32[token_count], u8[state_count], pad4, and edge[transition_count].",
+      "fields": [
+        ["initial_state", "u8"],
+        ["state_count", "u8"],
+        ["token_count", "u8"],
+        ["transition_count", "u8"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_scores_req",
+      "doc": "std.scores Node->Engine request payload.",
+      "fields": [
+        ["top_count", "u16"],
+        ["semantics", "u8"],
+        ["flags", "u8"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_scores_res_hdr",
+      "doc": "std.scores Engine->Node result header followed by score entries.",
+      "fields": [
+        ["top_count", "u16"],
+        ["semantics", "u8"],
+        ["reserved", "u8"],
+        ["entry_count", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_gen_state",
+      "doc": "std.gen_state fixed 40-byte payload.",
+      "fields": [
+        ["prompt_len", "u64"],
+        ["generated_g", "u32"],
+        ["original_budget", "u32"],
+        ["rng_seed", "u64"],
+        ["rng_state", "u64"],
+        ["flags", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_artifact_span_hdr",
+      "doc": "std.artifact_span header followed by keel_artifact_span_t items.",
+      "fields": [
+        ["span_count", "u32"],
+        ["reserved", "u32"]
+      ]
+    },
+    {
+      "name": "keel_std_write_receipt_hdr",
+      "doc": "std.write_receipt header followed by keel_write_receipt_t items.",
+      "fields": [
+        ["receipt_count", "u32"],
+        ["reserved", "u32"]
+      ]
+    }
+  ],
+  "std_extensions": [
+    {
+      "namespace": "std",
+      "name": "penalties",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 16,
+      "layout": "keel_std_penalties"
+    },
+    {
+      "namespace": "std",
+      "name": "min_p",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 8,
+      "layout": "keel_std_min_p"
+    },
+    {
+      "namespace": "std",
+      "name": "token_filter",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 65536,
+      "layout": "keel_std_token_filter_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "constraint",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 524288,
+      "custom_prefix": "keel_custom_constraint",
+      "layout": "keel_std_constraint_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "control_gate",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 512,
+      "layout": "keel_std_control_gate_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "scores",
+      "scope": "generation",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 8,
+      "layout": "keel_std_scores_req"
+    },
+    {
+      "namespace": "std",
+      "name": "scores",
+      "scope": "result",
+      "direction": "engine_to_node",
+      "cardinality": "singleton",
+      "required": false,
+      "max_bytes": 1048576,
+      "layout": "keel_std_scores_res_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "gen_state",
+      "scope": "restore",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 40,
+      "layout": "keel_std_gen_state"
+    },
+    {
+      "namespace": "std",
+      "name": "artifact_span",
+      "scope": "member",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 65536,
+      "layout": "keel_std_artifact_span_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "write_receipt",
+      "scope": "result",
+      "direction": "engine_to_node",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 65536,
+      "layout": "keel_std_write_receipt_hdr"
+    },
+    {
+      "namespace": "std",
+      "name": "constraint_compile",
+      "scope": "aux",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 524360,
+      "layout": "keel_aux_item_result",
+      "metadata": "u32 replay_count, u32 locator_bytes, u32 replay[0..16], u8 locator[locator_bytes] (empty or compiled_v1), std.constraint",
+      "result_flags": ["HOST_CURSOR", "IN_SELF_LOOP"]
+    },
+    {
+      "namespace": "std",
+      "name": "constraint_prepare",
+      "scope": "aux",
+      "direction": "node_to_engine",
+      "cardinality": "singleton",
+      "required": true,
+      "max_bytes": 16,
+      "layout": "keel_aux_item_result",
+      "metadata": "u32 slot, u32 generation, u64 committed_position",
+      "result_flags": ["IN_SELF_LOOP"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[package]
+license.workspace = true
+name = "keel-media"
+version.workspace = true
+edition.workspace = true
+
+[features]
+http-fetch = ["dep:ureq", "dep:url", "dep:futures-channel"]
+
+[dependencies]
+serde.workspace = true
+ureq = { version = "2.12.1", default-features = false, features = ["tls"], optional = true }
+url = { version = "2", optional = true }
+futures-channel = { version = "0.3", optional = true }
+base64 = "0.22"
+blake3 = "1"
+bytes = "1"
+fast_image_resize = "6"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "png", "webp"] }
+keel-protocol = { path = "../keel-protocol" }
+png = "0.18"
+thiserror.workspace = true
+turbojpeg = { version = "1", default-features = false, features = ["cmake"] }
+
+[dev-dependencies]
+clap.workspace = true
+keel-bench.workspace = true
+serde_json = "1"
+
+[[bench]]
+name = "image_pipeline"
+harness = false

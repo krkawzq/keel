@@ -1,0 +1,9 @@
+{
+  "vision_config": {
+    "patch_size": 14,
+    "downsample_ratio": 3,
+    "max_image_tokens": 1024,
+    "min_pixels": 295936,
+    "max_wh_ratio": null
+  }
+}

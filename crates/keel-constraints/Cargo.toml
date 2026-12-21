@@ -1,0 +1,27 @@
+[package]
+name = "keel-constraints"
+description = "Schema admission and asynchronous constrained decoding"
+license.workspace = true
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["schema", "runtime"]
+schema = ["dep:keel-protocol", "dep:jsonschema", "dep:serde", "dep:serde_json", "dep:fancy-regex", "dep:percent-encoding"]
+runtime = ["dep:keel-engine-protocol"]
+
+pool = ["runtime", "dep:serde", "dep:serde_json", "dep:postcard", "dep:libc", "dep:keel-transport", "dep:sha2"]
+
+[dependencies]
+postcard = { workspace = true, optional = true }
+libc = { workspace = true, optional = true }
+keel-transport = { workspace = true, optional = true }
+sha2 = { version = "0.10", optional = true }
+jsonschema = { version = "0.33", default-features = false, optional = true }
+serde = { workspace = true, optional = true }
+keel-engine-protocol = { workspace = true, optional = true }
+keel-protocol = { path = "../keel-protocol", optional = true }
+serde_json = { workspace = true, optional = true }
+fancy-regex = { version = "0.16", optional = true }
+percent-encoding = { version = "2", optional = true }
+thiserror.workspace = true

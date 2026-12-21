@@ -1,0 +1,33 @@
+[package]
+license.workspace = true
+name = "keel-node"
+description = "Model-agnostic Node Master runtime orchestrating Replicas, KvMover, RegionCatalog, StreamTable, and keel-link"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-observability.workspace = true
+keel-scheduling.workspace = true
+keel-engine.workspace = true
+keel-engine-protocol.workspace = true
+keel-link = { path = "../keel-link", features = ["runtime"] }
+keel-multithread = { path = "../keel-multithread" }
+keel-pages.workspace = true
+keel-protocol = { path = "../keel-protocol" }
+keel-render = { path = "../keel-render" }
+keel-response.workspace = true
+keel-router.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+keel-stream = { path = "../keel-stream" }
+keel-transport.workspace = true
+libc.workspace = true
+parking_lot.workspace = true
+rayon = "1"
+thiserror.workspace = true
+
+[dev-dependencies]
+keel-gateway.workspace = true
+keel-cuda.workspace = true
+keel-engine-mock.workspace = true
+keel-tokenize = { path = "../keel-tokenize" }
+serde_json.workspace = true

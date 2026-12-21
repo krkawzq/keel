@@ -1,0 +1,100 @@
+# Synthetic TP4 service costs and three traffic classes. Units are per replica.
+duration_us = 65000000
+page_tokens = 64
+batch_tokens = 8192
+max_seqs = 64
+prefill_replicas = 2
+tp = 4
+decode_tiers = ["interactive", "interactive", "batch", "batch", "bulk"]
+decode_nodes = ["base", "base", "batch-base", "overflow", "bulk-base"]
+
+[cost]
+default = { prefill_ns_per_token = 5200, decode_step_us = 5500, decode_member_us = 290, kv_ns_per_token = 1 }
+
+[qos]
+max_active_prefills = 12
+max_admitted_kv_pages = 8192
+rebalance.enabled = true
+rebalance.pd_balance = false
+rebalance.sustain_ms = 400
+rebalance.cooldown_ms = 1200
+
+[[qos.groups]]
+tier = "interactive"
+priority = 3
+queue = { reserve_requests = 256, reserve_bytes = 33554432, reserve_pin_pages = 1024 }
+prefill.share = 5
+decode.preempt_batch = 10
+borrowing.min_replicas = 2
+borrowing.allow_lend = false
+decode.target_tps = 130
+borrowing.borrow_from = ["batch"]
+borrowing.overflow_nodes = ["overflow"]
+borrowing.borrow_at_percent = 80
+borrowing.return_below_percent = 50
+borrowing.return_hold_ms = 1200
+borrowing.queue_on_failover = true
+max_queue_wait_ms = 25000
+[[qos.groups.decode.profiles]]
+tp = 4
+spec_width = 0
+max_context_tokens = 131072
+preempt_batch = 10
+curve = [[1,170], [4,145], [8,115], [16,85]]
+
+[[qos.groups]]
+tier = "batch"
+priority = 2
+prefill.share = 3
+decode.preempt_batch = 10
+decode.queue_batch = 16
+borrowing.min_replicas = 1
+borrowing.allow_borrow = false
+decode.degrade_after_ms = 1500
+max_queue_wait_ms = 25000
+
+[[qos.groups]]
+tier = "bulk"
+priority = 1
+queue = { max_requests = 1024, max_bytes = 134217728, max_pin_pages = 4096 }
+prefill.share = 2
+decode.preempt_batch = 12
+decode.queue_batch = 24
+borrowing.allow_borrow = false
+borrowing.allow_lend = false
+decode.degrade_after_ms = 1500
+max_queue_wait_ms = 25000
+
+# Long conversations with a reusable prefix, interleaved with cold prompts.
+[[streams]]
+tier = "batch"
+count = 170
+interval_us = 180000
+prompt = 81920
+cached = 79872
+output = 120
+
+[[streams]]
+tier = "bulk"
+count = 140
+interval_us = 220000
+prompt = 12288
+output = 200
+
+[[streams]]
+tier = "interactive"
+count = 42
+at_us = 2000000
+interval_us = 40000
+prompt = 4096
+cached = 1024
+output = 560
+
+[[streams]]
+tier = "interactive"
+count = 28
+at_us = 16000000
+interval_us = 40000
+prompt = 32768
+cached = 31744
+output = 360

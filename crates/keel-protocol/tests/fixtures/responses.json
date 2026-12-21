@@ -1,0 +1,89 @@
+{
+  "body": {
+    "model":"example-responses",
+    "instructions":"context",
+    "input":[
+      {"role":"user","content":[
+        {"type":"input_text","text":"ask"},
+        {"type":"input_image","file_id":"img","image_url":"https://example.invalid/conflicting","detail":"low"},
+        {"type":"input_file","file_data":"data:application/pdf;base64,AA==","filename":"proof.pdf"},
+        {"type":"input_file","file_id":"remote-proof"},
+        {"type":"input_audio","input_audio":{"data":"AQ==","format":"mp3"}}
+      ]},
+      {"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"ignored"}],
+       "content":[{"type":"reasoning_text","text":"one"},{"type":"reasoning_text","text":"two"}],"encrypted_content":"first"},
+      {"type":"reasoning","encrypted_content":"second"},
+      {"type":"message","id":"msg_1","role":"assistant","status":"completed","content":[
+        {"type":"output_text","text":"answer","annotations":[{}],"logprobs":[{}]},
+        {"type":"refusal","refusal":"refusal"}
+      ]},
+      {"type":"function_call","id":"internal","call_id":"client","name":"check","namespace":"math","arguments":{"x":1}},
+      {"type":"function_call","id":"item-not-call-id","name":"lookup","arguments":""},
+      {"type":"custom_tool_call","name":"edit","input":"action"},
+      {"type":"reasoning","content":[{"type":"reasoning_text","text":"next turn"}]},
+      {"type":"web_search_call","id":"ignored"},{"type":"computer_call_output","call_id":"ignored"},{"type":"mcp_call"},{"type":"item_reference","id":"unexpanded"},
+      {"role":"assistant","content":"again"},
+      {"type":"custom_tool_call_output","output":"matched custom"},
+      {"type":"function_call_output","call_id":"client","output":"matched explicitly"},
+      {"type":"function_call_output","output":[{"type":"input_text","text":"matched function"},{"type":"input_image","image_url":"https://example.invalid/result"}]},
+      {"type":"function_call_output","output":"unmatched output"},
+      {"type":"message","role":"latest_reminder","content":"latest user"},
+      {"type":"message","role":"assistant","content":null}
+    ],
+    "max_output_tokens":"512","reasoning":{"effort":" HIGH ","summary":"concise"},
+    "text":{"format":{"type":"json_schema","name":"shape","schema":{"type":"object"}},"verbosity":"high"},
+    "top_logprobs":"0","include":["reasoning.encrypted_content","message.output_text.logprobs"],
+    "tools":[
+      {"type":"namespace","name":"math","tools":[{"type":"function","name":"check","parameters":{"type":"object"}},{"type":"custom","name":"ignored"}]},
+      {"type":"function","name":"lookup"},
+      {"type":"custom","name":"edit","format":{"type":"text"}},
+      {"type":"web_search_preview","search_context_size":"high"},
+      {"type":"web_search","search_context_size":"low"},
+      {"type":"file_search"},{"type":"mcp","server_label":"ignored"}
+    ],
+    "tool_choice":{"type":"function","name":"check"},
+    "temperature":"0.25","top_p":0.9,"parallel_tool_calls":"false","stream":"true","stream_options":{"include_obfuscation":"false"},
+    "metadata":{"group":"test"},"service_tier":"default","user":"u","safety_identifier":"safety",
+    "prompt_cache_key":"key","prompt_cache_retention":"in_memory",
+    "previous_response_id":"old","conversation":{"id":"old"},"prompt":{"id":"server"},"store":true,"background":true,
+    "max_tool_calls":3,"truncation":"auto","extra":"ignored"
+  },
+  "request": {
+    "model":"example-responses",
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"context"}]},
+      {"role":"user","content":[
+        {"type":"text","text":"ask"},
+        {"type":"image_url","image_url":{"file_id":"img","detail":"low"}},
+        {"type":"file","file":{"file_data":"data:application/pdf;base64,AA==","filename":"proof.pdf"}},
+        {"type":"file","file":{"file_id":"remote-proof"}},
+        {"type":"input_audio","input_audio":{"data":"AQ==","format":"mp3"}}
+      ]},
+      {"role":"assistant","reasoning_content":"onetwo","reasoning_encrypted":["first","second"],"content":[
+        {"type":"text","text":"answer"},{"type":"refusal","refusal":"refusal"}
+      ],"tool_calls":[
+        {"id":"client","type":"function","function":{"name":"math__check","arguments":"{\"x\":1}"}},
+        {"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{}"}},
+        {"id":"call_2","type":"custom","custom":{"name":"edit","input":"action"}}
+      ]},
+      {"role":"assistant","reasoning_content":"next turn","content":[{"type":"text","text":"again"}]},
+      {"role":"tool","tool_call_id":"call_2","content":[{"type":"text","text":"matched custom"}]},
+      {"role":"tool","tool_call_id":"client","content":[{"type":"text","text":"matched explicitly"}]},
+      {"role":"tool","tool_call_id":"call_1","content":[{"type":"text","text":"matched function"},{"type":"image_url","image_url":{"url":"https://example.invalid/result"}}]},
+      {"role":"tool","content":[{"type":"text","text":"unmatched output"}]},
+      {"role":"user","content":[{"type":"text","text":"latest user"}]}
+    ],
+    "max_completion_tokens":512,"reasoning_effort":" high ","temperature":0.25,"top_p":0.9,
+    "response_format":{"type":"json_schema","json_schema":{"name":"shape","schema":{"type":"object"}}},"verbosity":"high",
+    "top_logprobs":0,"logprobs":true,
+    "tools":[
+      {"type":"function","function":{"name":"math__check","parameters":{"type":"object"}},"origin":{"name":"check","namespace":"math"}},
+      {"type":"function","function":{"name":"lookup"}},
+      {"type":"custom","custom":{"name":"edit","format":{"type":"text"}}}
+    ],
+    "tool_choice":{"type":"function","function":{"name":"math__check"}},
+    "parallel_tool_calls":false,"stream":true,"stream_options":{"include_obfuscation":false},
+    "metadata":{"group":"test"},"service_tier":"default","user":"u","safety_identifier":"safety",
+    "prompt_cache_key":"key","prompt_cache_retention":"in_memory"
+  }
+}

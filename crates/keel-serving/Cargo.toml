@@ -1,0 +1,38 @@
+[package]
+license.workspace = true
+name = "keel-serving"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-migrate.workspace = true
+postcard.workspace = true
+sha2 = "0.10"
+keel-engine.workspace = true
+keel-engine-mock.workspace = true
+keel-engine-protocol.workspace = true
+keel-gateway.workspace = true
+keel-history.workspace = true
+keel-node.workspace = true
+keel-observability.workspace = true
+keel-qos.workspace = true
+keel-router.workspace = true
+keel-scheduling.workspace = true
+keel-telemetry = { workspace = true, features = ["otlp"] }
+keel-transport.workspace = true
+libc.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+keel-preprocess = { path = "../keel-preprocess" }
+keel-link = { path = "../keel-link", features = ["runtime"] }
+keel-media = { path = "../keel-media" }
+keel-multithread = { path = "../keel-multithread" }
+keel-protocol = { path = "../keel-protocol" }
+keel-render = { path = "../keel-render" }
+keel-runtime = { path = "../keel-runtime" }
+keel-stream = { path = "../keel-stream" }
+serde_json = { workspace = true, features = ["arbitrary_precision"] }
+keel-tokenize = { path = "../keel-tokenize" }
+keel-billing.workspace = true

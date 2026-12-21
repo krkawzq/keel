@@ -1,0 +1,19 @@
+[package]
+license.workspace = true
+name = "keel-tokenize"
+version.workspace = true
+edition.workspace = true
+description = "Prompt tokenization and incremental ByteLevel decoding"
+
+[dependencies]
+aho-corasick = "1.1"
+blake3 = "1.5"
+keel-multithread = { path = "../keel-multithread" }
+keel-transport = { path = "../keel-transport" }
+parking_lot = "0.12"
+serde.workspace = true
+serde_json = "1"
+thiserror = "2"
+# Pinned exactly: the fingerprint names this version, and token ids must match
+# the reference implementation built on the same release.
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"] }

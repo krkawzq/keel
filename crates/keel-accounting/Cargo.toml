@@ -1,0 +1,13 @@
+[package]
+license.workspace = true
+name = "keel-accounting"
+description = "Partitioned logical prefix history, retention, and maintenance snapshots"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-pages = { path = "../keel-pages", default-features = false, features = ["serde"] }
+sha2 = "0.10"
+serde.workspace = true
+postcard.workspace = true
+serde_json.workspace = true

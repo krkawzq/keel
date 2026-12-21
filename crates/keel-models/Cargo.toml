@@ -1,0 +1,120 @@
+[package]
+license.workspace = true
+name = "keel-models"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["deepseek_v41"]
+deepseek_v41 = ["dep:aho-corasick", "dep:keel-migrate"]
+
+[dependencies]
+keel-migrate = { workspace = true, optional = true }
+keel-constraints = { workspace = true, features = ["schema"] }
+constant_time_eq = "0.6"
+keel-serving.workspace = true
+keel-qos.workspace = true
+keel-pages.workspace = true
+keel-scheduling.workspace = true
+keel-preprocess = { path = "../keel-preprocess" }
+sha2 = "0.10"
+postcard.workspace = true
+keel-engine.workspace = true
+keel-engine-mock.workspace = true
+keel-engine-protocol.workspace = true
+keel-gateway.workspace = true
+keel-media = { path = "../keel-media" }
+keel-multithread = { path = "../keel-multithread" }
+keel-node.workspace = true
+keel-protocol = { path = "../keel-protocol" }
+keel-render = { path = "../keel-render" }
+keel-router.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+keel-transport.workspace = true
+aho-corasick = { version = "1.1", optional = true }
+libc.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["arbitrary_precision"] }
+thiserror.workspace = true
+keel-tokenize = { path = "../keel-tokenize" }
+
+[dev-dependencies]
+parking_lot.workspace = true
+toml.workspace = true
+keel-stream = { path = "../keel-stream" }
+keel-link = { path = "../keel-link", features = ["runtime"] }
+keel-accounting.workspace = true
+keel-observability.workspace = true
+bytes = "1"
+clap.workspace = true
+keel-bench.workspace = true
+tokio = { version = "1", features = ["rt", "rt-multi-thread"] }
+
+[[bench]]
+name = "request_scheduling"
+harness = false
+required-features = ["deepseek_v41"]
+
+[[bench]]
+name = "cache_usage"
+harness = false
+required-features = ["deepseek_v41"]
+
+[[bench]]
+name = "output_parser"
+harness = false
+required-features = ["deepseek_v41"]
+
+[[bin]]
+name = "keel-deepseek-v41-serve"
+required-features = ["deepseek_v41"]
+
+[[bin]]
+name = "keel-engram-host"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "detokenize"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "deepseek_v41_python_e2e"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "engram_component"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "prefix"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "render"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "serving_e2e"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "stream_deepseek_v41"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "vision"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "deepseek_v41_frontier_e2e"
+required-features = ["deepseek_v41"]
+
+[[test]]
+name = "deepseek_v41_frontier_contract"
+required-features = ["deepseek_v41"]
+
+[[example]]
+name = "native_sglang"
+
+[[example]]
+name = "native_vllm"

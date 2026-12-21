@@ -1,0 +1,17 @@
+[cluster]
+link_listen = "tcp:127.0.0.1:19000"
+admin_bind = "127.0.0.1:19080"
+webui_bind = "127.0.0.1:19081"
+
+[gateway]
+bind = "127.0.0.1:8080"
+with_preprocess = true
+
+[model]
+mock = true
+model_id = "example-model"
+
+[roles.hybrid]
+replicas_per_node = 1
+parallelism = { tp = 1 }
+tier = "default"

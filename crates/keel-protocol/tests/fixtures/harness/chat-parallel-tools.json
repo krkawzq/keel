@@ -1,0 +1,35 @@
+{
+  "body": {
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"Edit the file.","cache_control":{"type":"ephemeral"}}]},
+      {"role":"assistant","content":[],"audio":{"id":"audio_1"},"tool_calls":[
+        {"id":"call_one","type":"function","function":{"name":"lookup","arguments":"{}"}},
+        {"id":"call_two","type":"function","function":{"name":"lookup","arguments":"{}"}}
+      ]},
+      {"role":"tool","content":"other result"},
+      {"role":"tool","tool_call_id":"call_one","content":"first result"},
+      {"role":"user","content":[]}
+    ],
+    "tools":[
+      {"type":"function","function":{"name":"lookup","parameters":{"type":"object"}}},
+      {"type":"function","function":{"name":"lookup","description":"duplicate"}},
+      {"type":"custom","custom":{"name":"lookup"}}
+    ],
+    "tool_choice":{"type":"allowed_tools","mode":"required","tools":[{"type":"web_search"}]},
+    "parallel_tool_calls":true,"stream":true,"stream_options":{"include_usage":true}
+  },
+  "request": {
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"Edit the file.","cache_control":{"type":"ephemeral"}}]},
+      {"role":"assistant","content":[],"tool_calls":[
+        {"id":"call_one","type":"function","function":{"name":"lookup","arguments":"{}"}},
+        {"id":"call_two","type":"function","function":{"name":"lookup","arguments":"{}"}}
+      ]},
+      {"role":"tool","tool_call_id":"call_two","content":[{"type":"text","text":"other result"}]},
+      {"role":"tool","tool_call_id":"call_one","content":[{"type":"text","text":"first result"}]},
+      {"role":"user","content":[]}
+    ],
+    "tools":[{"type":"function","function":{"name":"lookup","parameters":{"type":"object"}}},{"type":"custom","custom":{"name":"lookup__2"},"origin":{"name":"lookup"}}],
+    "parallel_tool_calls":true,"stream":true,"stream_options":{"include_usage":true}
+  }
+}

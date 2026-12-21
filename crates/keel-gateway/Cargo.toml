@@ -1,0 +1,29 @@
+[package]
+license.workspace = true
+name = "keel-gateway"
+description = "Componentized HTTP/SSE protocol gateway and pooled multi-node preprocessing"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-observability.workspace = true
+keel-history.workspace = true
+keel-tokenize = { path = "../keel-tokenize" }
+bytes = "1"
+keel-link = { path = "../keel-link", features = ["runtime"] }
+keel-multithread = { path = "../keel-multithread" }
+keel-protocol = { path = "../keel-protocol" }
+keel-response.workspace = true
+keel-router.workspace = true
+keel-runtime = { path = "../keel-runtime" }
+libc.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+keel-engine-protocol.workspace = true
+keel-transport.workspace = true
+keel-render = { path = "../keel-render" }
+keel-stream = { path = "../keel-stream" }

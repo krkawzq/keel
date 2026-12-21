@@ -1,0 +1,26 @@
+{
+  "body": {
+    "messages":[
+      {"role":"user","content":"hi"},
+      {"role":"assistant","content":"answer","reasoning_details":[
+        {"type":"reasoning.text","text":"one"},
+        {"type":"reasoning.encrypted","data":"blob"},
+        {"type":"reasoning.summary","summary":"ignored"},
+        {"type":"reasoning.text","text":"two"},
+        {"type":"reasoning.encrypted","data":""}
+      ]},
+      {"role":"assistant","content":"other","reasoning_content":"main","reasoning_encrypted":["explicit",""],"reasoning_details":[{"type":"reasoning.text","text":"ignored"},{"type":"reasoning.encrypted","data":"ignored"}]},
+      {"role":"assistant","content":null,"reasoning_encrypted":[""]}
+    ],
+    "reasoning":{"effort":"HIGH","max_tokens":512,"enabled":false,"exclude":true},
+    "reasoning_effort":"LOW","thinking_token_budget":99,"enable_thinking":true
+  },
+  "request": {
+    "messages":[
+      {"role":"user","content":[{"type":"text","text":"hi"}]},
+      {"role":"assistant","content":[{"type":"text","text":"answer"}],"reasoning_content":"onetwo","reasoning_encrypted":["blob"]},
+      {"role":"assistant","content":[{"type":"text","text":"other"}],"reasoning_content":"main","reasoning_encrypted":["explicit"]}
+    ],
+    "reasoning_effort":"low","thinking_token_budget":99,"thinking":{"type":"disabled"}
+  }
+}

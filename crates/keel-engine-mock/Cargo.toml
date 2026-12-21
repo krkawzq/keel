@@ -1,0 +1,16 @@
+[package]
+license.workspace = true
+name = "keel-engine-mock"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "keel-engine-mock"
+path = "src/main.rs"
+
+[dependencies]
+keel-cuda = { workspace = true }
+keel-engine-protocol = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+twox-hash = "2"

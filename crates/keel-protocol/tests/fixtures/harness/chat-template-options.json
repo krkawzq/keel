@@ -1,0 +1,23 @@
+{
+  "body": {
+    "messages":[
+      {"role":"system","content":"Follow the instructions."},
+      {"role":"user","content":[{"type":"input_file","file_url":"https://example.invalid/doc","filename":"doc.txt"}]},
+      {"role":"assistant","content":null,"reasoning_content":"keep","reasoning_details":[{"type":"reasoning.text","text":"ignore"}],"tool_calls":[{"id":"call_run","type":"function","function":{"name":"get","arguments":"{}"}}]},
+      {"role":"tool","tool_call_id":"call_run","content":"value"},
+      {"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}
+    ],
+    "chat_template_kwargs":{"enable_thinking":true,"thinking":false,"ignore_me":123},
+    "thinking_budget":1024,
+    "stream":true,"stream_options":{"include_usage":true}
+  },
+  "request": {
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"Follow the instructions."}]},
+      {"role":"assistant","content":[],"reasoning_content":"keep","tool_calls":[{"type":"function","id":"call_run","function":{"name":"get","arguments":"{}"}}]},
+      {"role":"tool","tool_call_id":"call_run","content":[{"type":"text","text":"value"}]},
+      {"role":"user","content":[{"type":"image_url","image_url":{"url":"data:image/png;base64,AAAA"}}]}
+    ],
+    "thinking":{"type":"enabled"},"thinking_token_budget":1024,"stream":true,"stream_options":{"include_usage":true}
+  }
+}

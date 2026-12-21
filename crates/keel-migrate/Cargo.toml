@@ -1,0 +1,13 @@
+[package]
+name = "keel-migrate"
+license.workspace = true
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-file-lock.workspace = true
+ring = "0.17"
+postcard.workspace = true
+serde.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true

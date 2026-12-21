@@ -1,0 +1,59 @@
+{
+  "body": {
+    "instructions": "Use workspace tools.",
+    "input": [
+      {"role":"user","content":[{"type":"input_text","text":"Find a file."}]},
+      {"type":"reasoning","encrypted_content":"opaque","summary":[{"type":"summary_text","text":"ignored"}]},
+      {"type":"message","role":"assistant","phase":"commentary","content":[{"type":"output_text","text":"Looking."}]},
+      {"type":"message","role":"assistant","phase":"final_answer","content":[{"type":"output_text","text":"Found."}]},
+      {"type":"function_call","namespace":"fs","name":"read","call_id":"call_read","id":"fc_item","arguments":"{}"},
+      {"type":"custom_tool_call","name":"edit","call_id":"call_edit","input":"change"},
+      {"type":"shell_call","call_id":"ignored","action":{}},
+      {"type":"local_shell_call","call_id":"ignored","action":{}},
+      {"type":"apply_patch_call","call_id":"ignored"},
+      {"type":"tool_search_call","id":"ignored","arguments":{}},
+      {"type":"shell_call_output","call_id":"ignored","output":"ignored"},
+      {"type":"message","role":"tool","content":"edited"},
+      {"type":"function_call_output","call_id":"call_read","output":"read result"}
+    ],
+    "tools": [
+      {"type":"function","name":"fs__read"},
+      {"type":"function","name":"fs__read__2"},
+      {"type":"namespace","name":"fs","tools":[{"type":"function","name":"read","description":"ns"},{"type":"function","name":"read","description":"duplicate"}]},
+      {"type":"namespace","name":"net","tools":[{"type":"function","name":"read"}]},
+      {"type":"custom","name":"edit"},
+      {"type":"tool_search"}, {"type":"shell"}, {"type":"local_shell"}, {"type":"apply_patch"}
+    ],
+    "tool_choice":{"type":"allowed_tools","mode":"required","tools":[
+      {"type":"function","namespace":"fs","name":"read"},
+      {"type":"function","name":"fs__read"},
+      {"type":"shell"}
+    ]},
+    "reasoning":{"effort":"high","generate_summary":"concise"},
+    "stream":true,"store":false,"include":["reasoning.encrypted_content"],"prompt_cache_key":"thread"
+  },
+  "request": {
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"Use workspace tools."}]},
+      {"role":"user","content":[{"type":"text","text":"Find a file."}]},
+      {"role":"assistant","content":[{"type":"text","text":"Looking."},{"type":"text","text":"Found."}],"reasoning_content":"ignored","reasoning_encrypted":["opaque"],"tool_calls":[
+        {"type":"function","id":"call_read","function":{"name":"fs__read__3","arguments":"{}"}},
+        {"type":"custom","id":"call_edit","custom":{"name":"edit","input":"change"}}
+      ]},
+      {"role":"tool","tool_call_id":"call_edit","content":[{"type":"text","text":"edited"}]},
+      {"role":"tool","tool_call_id":"call_read","content":[{"type":"text","text":"read result"}]}
+    ],
+    "tools":[
+      {"type":"function","function":{"name":"fs__read"}},
+      {"type":"function","function":{"name":"fs__read__2"}},
+      {"type":"function","function":{"name":"fs__read__3","description":"ns"},"origin":{"name":"read","namespace":"fs"}},
+      {"type":"function","function":{"name":"net__read"},"origin":{"name":"read","namespace":"net"}},
+      {"type":"custom","custom":{"name":"edit"}}
+    ],
+    "tool_choice":{"type":"allowed_tools","allowed_tools":{"mode":"required","tools":[
+      {"type":"function","function":{"name":"fs__read__3"}},
+      {"type":"function","function":{"name":"fs__read"}}
+    ]}},
+    "reasoning_effort":"high","stream":true,"prompt_cache_key":"thread"
+  }
+}

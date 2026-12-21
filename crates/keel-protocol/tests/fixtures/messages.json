@@ -1,0 +1,94 @@
+{
+  "body": {
+    "model":"example-messages",
+    "system":[{"type":"text","text":"preamble","cache_control":{"type":"ephemeral","ttl":"5m"}}, {"type":"tool_addition"},{"type":"tool_removal"}],
+    "messages":[
+      {"role":"assistant","content":[
+        {"type":"thinking","thinking":"first","signature":"sig-a"},
+        {"type":"text","text":"left","citations":[{}]},
+        {"type":"tool_use","id":"original","name":"lookup","input":{"z":1,"a":{"nested":true}}},
+        {"type":"server_tool_use","id":"not a function","name":"web_search","input":{}},
+        {"type":"mcp_tool_use","name":"bad"},
+        {"type":"text","text":"right"},
+        {"type":"redacted_thinking","data":"opaque"},
+        {"type":"thinking","thinking":"second","signature":"sig-b"},
+        {"type":"tool_use","name":"next","input":{}}
+      ]},
+      {"role":"system","content":"embedded"},
+      {"role":"user","name":"user-a","cache_control":{"type":"ephemeral","ttl":"1h"},"content":[
+        {"type":"text","text":"before"},
+        {"type":"tool_result","tool_use_id":"original","is_error":"true","content":[
+          {"type":"image","source":{"type":"url","url":"https://example.invalid/result.png"}},
+          {"type":"search_result","source":"local","title":"Evidence","content":[{"type":"text","text":"line 1"},{"text":"line 2"}]}
+        ]},
+        {"type":"text","text":"between"},
+        {"type":"tool_reference","name":"ignored"},
+        {"type":"document","title":"sample","source":{"type":"base64","media_type":"application/pdf","data":"AA=="}},
+        {"type":"image","source":{"type":"file","file_id":"image-file"},"detail":"high"},
+        {"type":"document","source":{"type":"file","file_id":"document-file"}},
+        {"type":"document","source":{"type":"text","media_type":"text/plain","data":"plain"}},
+        {"type":"document","source":{"type":"content","content":[{"type":"text","text":"embedded block"},{"type":"input_text","text":"cross"}]},"cache_control":{"type":"ephemeral"}},
+        {"type":"tool_result","content":"missing id after user content"},
+        {"type":"tool_result","content":"unmatched still visible"},
+        {"type":"web_search_tool_result"},
+        {"type":"mcp_tool_result"},
+        {"type":"container_upload","file_id":"ignored"},
+        {"type":"text","text":"after"}
+      ]},
+      {"role":"latest_reminder","content":{"type":"text","text":"unknown role"}},
+      {"role":"assistant","content":"continue"}
+    ],
+    "max_tokens":"1024","stop_sequences":["","END"],"temperature":"0.5","top_p":0.75,"top_k":"32","stream":"false",
+    "thinking":{"type":"enabled","budget_tokens":"2048","display":"summarized"},
+    "output_config":{"effort":"MAX","format":{"type":"json_schema","schema":{"type":"integer"},"strict":"false"}},
+    "output_format":{"type":"json_schema","schema":{"type":"string"}},
+    "tools":[
+      {"name":"lookup","type":"custom","description":"test","input_schema":{"type":"object"},"strict":"true","cache_control":{"type":"ephemeral"}},
+      {"type":"function","name":"cross","parameters":{"type":"array"}},
+      {"type":"web_search_20250305","name":"web_search","max_uses":3,"user_location":{"type":"approximate","country":"XX"}},
+      {"type":"bash_20250124","name":"bash"},{"type":"mcp","name":"mcp"}
+    ],
+    "tool_choice":{"type":"tool","name":"lookup","disable_parallel_tool_use":"true"},
+    "metadata":{"user_id":"u","extra":"ignored"},"cache_control":{"type":"ephemeral","ttl":"1h"},
+    "service_tier":"standard_only","container":"container-x","context_management":{},"mcp_servers":[],"inference_geo":"ZZ","unknown":true
+  },
+  "request": {
+    "model":"example-messages",
+    "messages":[
+      {"role":"system","content":[{"type":"text","text":"preamble","cache_control":{"type":"ephemeral","ttl":"5m"}}]},
+      {"role":"assistant","reasoning_content":"firstsecond","reasoning_encrypted":["sig-a","opaque","sig-b"],
+       "content":[{"type":"text","text":"left"},{"type":"text","text":"right"}],
+       "tool_calls":[{"id":"original","type":"function","function":{"name":"lookup","arguments":"{\"z\":1,\"a\":{\"nested\":true}}"}},
+                     {"id":"call_1","type":"function","function":{"name":"next","arguments":"{}"}}]},
+      {"role":"system","content":[{"type":"text","text":"embedded"}]},
+      {"role":"user","name":"user-a","content":[{"type":"text","text":"before"}]},
+      {"role":"tool","tool_call_id":"original","is_error":true,"content":[
+        {"type":"image_url","image_url":{"url":"https://example.invalid/result.png"}},
+        {"type":"text","text":"Evidence\nline 1\nline 2"}
+      ]},
+      {"role":"user","name":"user-a","content":[
+        {"type":"text","text":"between"},
+        {"type":"file","file":{"file_data":"data:application/pdf;base64,AA==","filename":"sample"}},
+        {"type":"image_url","image_url":{"file_id":"image-file","detail":"high"}},
+        {"type":"file","file":{"file_id":"document-file"}},
+        {"type":"text","text":"plain"},
+        {"type":"text","text":"embedded block"},
+        {"type":"text","text":"cross","cache_control":{"type":"ephemeral"}}
+      ]},
+      {"role":"tool","content":[{"type":"text","text":"missing id after user content"}]},
+      {"role":"tool","content":[{"type":"text","text":"unmatched still visible"}]},
+      {"role":"user","name":"user-a","content":[{"type":"text","text":"after"}],"cache_control":{"type":"ephemeral","ttl":"1h"}},
+      {"role":"user","content":[{"type":"text","text":"unknown role"}]},
+      {"role":"assistant","content":[{"type":"text","text":"continue"}]}
+    ],
+    "max_completion_tokens":1024,"temperature":0.5,"top_p":0.75,"top_k":32,"stop":["END"],"stream":false,
+    "thinking":{"type":"enabled"},"thinking_token_budget":2048,"reasoning_effort":"max",
+    "response_format":{"type":"json_schema","json_schema":{"schema":{"type":"integer"},"strict":false}},
+    "tools":[
+      {"type":"function","function":{"name":"lookup","description":"test","parameters":{"type":"object"},"strict":true},"cache_control":{"type":"ephemeral"}},
+      {"type":"function","function":{"name":"cross","parameters":{"type":"array"}}}
+    ],
+    "tool_choice":{"type":"function","function":{"name":"lookup"}},"parallel_tool_calls":false,
+    "user":"u","cache_control":{"type":"ephemeral","ttl":"1h"}
+  }
+}

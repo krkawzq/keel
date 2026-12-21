@@ -1,0 +1,18 @@
+[package]
+license.workspace = true
+name = "keel-billing"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+keel-accounting.workspace = true
+keel-pages.workspace = true
+keel-router.workspace = true
+keel-scheduling.workspace = true
+serde.workspace = true
+postcard.workspace = true
+sha2 = "0.10"
+keel-protocol = { path = "../keel-protocol" }
+
+[dev-dependencies]
+toml.workspace = true
